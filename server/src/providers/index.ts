@@ -584,6 +584,13 @@ register(new OpenAICompatProvider({
   name: 'Gizmo',
   baseUrl: 'https://api.gizmoplatforms.com/api/v1',
 }));
+// 100milionseek — 匿名运营的免费 DeepSeek 通道，每日 1 亿 token 上限
+// （5 RPM/5 并发才是实际约束），/models 实测 2 个 -free 模型
+register(new OpenAICompatProvider({
+  platform: '100milionseek',
+  name: '100milionseek',
+  baseUrl: 'https://100milionseek.top/v1',
+}));
 
 // iFlytek Spark (讯飞星火). Auth is the console APIPassword as a Bearer token;
 // the Lite model is the free one.

@@ -238,6 +238,8 @@ export type Platform =
   | 'kenari'
   // Gizmo — 聚合站 :free 档 (https://api.gizmoplatforms.com/api/v1)
   | 'gizmo'
+  // 100milionseek — 匿名免费 DeepSeek 通道，每日 1 亿 token 上限 (https://100milionseek.top/v1)
+  | '100milionseek'
   // User-configured OpenAI-compatible endpoint (llama.cpp, LM Studio, vLLM,
   // Ollama, any base_url). The endpoint URL lives on the api_keys row; see #117.
   | 'custom';

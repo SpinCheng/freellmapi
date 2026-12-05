@@ -73,6 +73,8 @@ export const PROVIDERS = {
   kenari:         { base: 'https://kenari.id/v1', style: 'openai', autoAdd: true, filter: (id) => id.endsWith(':free') },
   // Gizmo：:free 后缀免费档（qwen3.8-27b:free Frontier + 1M nemotron 系）
   gizmo:          { base: 'https://api.gizmoplatforms.com/api/v1', style: 'openai', autoAdd: true, filter: (id) => id.endsWith(':free') },
+  // 100milionseek：/models 实测 2 个免费模型（deepseek-v4.1-flash-free 198K + jev-1.13-free），filter 防未来付费行混入
+  '100milionseek': { base: 'https://100milionseek.top/v1', style: 'openai', autoAdd: true, filter: (id) => /[:\-]free$/.test(id) },
 };
 
 export const OPENROUTER_PUBLIC_URL = 'https://openrouter.ai/api/v1/models';
