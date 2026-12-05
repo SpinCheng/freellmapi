@@ -54,6 +54,18 @@ for (const m of official.models) {
 for (const p of platforms) {
   console.log(`[import] ${p}: +${perPlatform[p] ?? 0}`);
 }
+
+// videoModels 同步导入：官方把视频行放在独立快照（media_models 表的来源），
+// 我们的自建目录默认 videoModels: []（同步时会清空该表），因此请求平台在官方
+ // 有视频行的（如 novai:cogvideox-flash）在这里一并带入。整表替换：以本次导入
+// 的集合为准，避免残留官方已撤的行。
+const officialVideo = (official.videoModels ?? []).filter((m) => platforms.includes(m.platform));
+const beforeVideo = (base.videoModels ?? []).length;
+base.videoModels = officialVideo;
+if (officialVideo.length || beforeVideo) {
+  console.log(`[import] videoModels: ${beforeVideo} → ${officialVideo.length}` +
+    (officialVideo.length ? ` (${officialVideo.map((m) => m.platform + ':' + m.modelId).join(', ')})` : ''));
+}
 if (added === 0) {
   console.log('[done] 无可导入行，目录未变更');
   process.exit(0);

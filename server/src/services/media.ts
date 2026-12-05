@@ -21,7 +21,7 @@ export const MEDIA_PLATFORMS = new Set(['nvidia', 'pollinations', 'cloudflare', 
 /** Video uses a dedicated optional catalog registry so binaries that predate
  *  this modality ignore the rows instead of accidentally ingesting them as
  *  chat models. Keep its adapter allowlist separate for the same reason. */
-export const VIDEO_PLATFORMS = new Set(['pollinations', 'huggingface']);
+export const VIDEO_PLATFORMS = new Set(['pollinations', 'huggingface', 'novai']);
 
 /** Platforms whose free media path needs no API key (anonymous). */
 const KEYLESS_CAPABLE = new Set(['pollinations']);
@@ -598,9 +598,100 @@ async function callVideoProvider(
     }
     case 'huggingface':
       return callHuggingFaceVideo(row, key, p, clientSignal);
+    case 'novai':
+      return callNovaiVideo(row, key, p, clientSignal);
     default:
       throw new MediaError(`no video adapter for platform '${row.platform}'`, 500);
   }
+}
+
+// NovAI (aiapi-pro.com)CogVideoX-Flash: the relay proxies Zhipu's async video
+// API. Submit on /video/generations, poll the same path by job id, then fetch
+// the returned MP4 off the UFile CDN. Free tier: 5 video generations/day inside
+// 10 shared free-model calls (00:00 UTC+8 reset); never-topped-up accounts get
+// watermarked output. Only the tested five-second landscape text-to-video
+// route is exposed — the paid relay catalog behind the same key stays out.
+async function callNovaiVideo(
+  row: MediaModelRow,
+  key: string | null,
+  p: VideoParams,
+  clientSignal?: AbortSignal,
+): Promise<{ video: Buffer; contentType: string }> {
+  if (!key) throw new MediaError('NovAI API key required', 401);
+  if (row.model_id !== 'cogvideox-flash') {
+    throw new MediaError('NovAI supports only the tested free CogVideoX Flash route', 400);
+  }
+  if (
+    (p.duration !== undefined && p.duration !== 5) ||
+    p.image ||
+    p.audio ||
+    (p.aspectRatio && p.aspectRatio !== '16:9') ||
+    p.seed !== undefined
+  ) {
+    throw new MediaError('NovAI CogVideoX Flash supports five-second landscape text-to-video through this adapter', 400);
+  }
+  const deadline = Date.now() + VIDEO_FETCH_TIMEOUT_MS;
+  const remaining = () => Math.max(1, deadline - Date.now());
+  const auth = { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` };
+  const submitted = await mediaFetch('https://aiapi-pro.com/v1/video/generations', 'novai', 'video', {
+    method: 'POST',
+    headers: auth,
+    body: JSON.stringify({ model: row.model_id, prompt: p.prompt, duration: 5 }),
+  }, remaining(), clientSignal);
+  type VideoJob = {
+    id?: string; model?: string; status?: string; task_status?: string;
+    error?: unknown; video_url?: string; video_result?: { url?: string }[];
+  };
+  let job = (await submitted.json()) as VideoJob | null;
+  const id = job?.id;
+  if (typeof id !== 'string' || !/^[\w-]{1,200}$/.test(id)) {
+    throw new MediaError('NovAI returned no valid video job id', 502);
+  }
+  while (true) {
+    if (!job || job.error || (job.model && job.model !== row.model_id) || (job.id && job.id !== id)) {
+      throw new MediaError('NovAI returned an invalid video job', 502);
+    }
+    const status = String(job.task_status ?? job.status ?? '').toUpperCase();
+    if (['SUCCESS', 'SUCCEEDED', 'COMPLETED'].includes(status)) break;
+    if (!['PROCESSING', 'QUEUED', 'PENDING', 'RUNNING', 'IN_PROGRESS'].includes(status)) {
+      throw new MediaError('NovAI video job failed or returned an unknown status', 502);
+    }
+    // Generation runs ~2.5 minutes; poll well under the relay's rate limits and
+    // bail the moment the client disconnects — never resubmit a created job.
+    if (remaining() <= 1) throw new MediaError('NovAI video generation timed out', 504);
+    throwIfClientGone(clientSignal);
+    await new Promise(resolve => setTimeout(resolve, 10_000));
+    const polled = await mediaFetch(
+      `https://aiapi-pro.com/v1/video/generations/${encodeURIComponent(id)}`,
+      'novai', 'video',
+      { method: 'GET', headers: { Authorization: `Bearer ${key}` } },
+      remaining(), clientSignal,
+    );
+    job = (await polled.json()) as VideoJob | null;
+  }
+  const rawUrl = job.video_result?.[0]?.url ?? job.video_url;
+  let url: URL;
+  try { url = new URL(rawUrl ?? ''); } catch {
+    throw new MediaError('NovAI returned no video URL', 502);
+  }
+  // The result URL comes out of an upstream JSON body (#440 guard shape). The
+  // tested CDN is UCloud UFile — pin protocol and host so a tampered job body
+  // cannot point the fetch anywhere else.
+  if (url.protocol !== 'https:' || url.username || url.password || url.port || url.hash
+      || !(url.hostname === 'aiapi-pro.com' || url.hostname.endsWith('.ufileos.com'))) {
+    throw new MediaError('NovAI returned an unsafe video URL', 502);
+  }
+  if (!(await assessProviderUrl(url.href)).allowed) {
+    throw new MediaError('NovAI returned an unsafe video URL', 502);
+  }
+  const output = await mediaFetch(url.href, 'novai', 'video', { method: 'GET', redirect: 'error' }, remaining(), clientSignal);
+  const video = Buffer.from(await output.arrayBuffer());
+  // MP4 boxes start with a size then the 'ftyp' brand at offset 4 — anything
+  // else means the relay handed us an error page instead of the video.
+  if (video.length < 24 || video.toString('ascii', 4, 8) !== 'ftyp') {
+    throw new MediaError('NovAI returned no recognized MP4 video', 502);
+  }
+  return { video, contentType: 'video/mp4' };
 }
 
 async function callSpeechProvider(
