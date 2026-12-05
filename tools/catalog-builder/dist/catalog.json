@@ -1,9 +1,9 @@
 {
-  "version": "2026.12.05T40154",
-  "generatedAt": "2026-12-05T11:09:14.528Z",
+  "version": "2026.12.05T40794",
+  "generatedAt": "2026-12-05T11:19:54.030Z",
   "tier": "monthly",
   "counts": {
-    "models": 623,
+    "models": 622,
     "quirks": 34
   },
   "platforms": [
@@ -4131,33 +4131,6 @@
     },
     {
       "platform": "huggingface",
-      "modelId": "deepseek-ai/DeepSeek-R1",
-      "displayName": "DeepSeek R1 (HF)",
-      "intelligenceRank": 5,
-      "speedRank": 6,
-      "sizeLabel": "Frontier",
-      "limits": {
-        "rpm": null,
-        "rpd": null,
-        "tpm": null,
-        "tpd": null
-      },
-      "monthlyTokenBudget": "~100-500K",
-      "contextWindow": 163840,
-      "enabled": true,
-      "supportsVision": false,
-      "supportsTools": true,
-      "quirks": [
-        {
-          "slug": "hf-tiny-credit",
-          "title": "Small $0.10/month routed credit",
-          "body": "HuggingFace Inference Providers grants only ~$0.10/month of routed credit on the free tier (PRO is $2/month). Enough for light experimentation; exhausts quickly. Credits apply only to HF-routed requests.",
-          "severity": "warning"
-        }
-      ]
-    },
-    {
-      "platform": "huggingface",
       "modelId": "moonshotai/Kimi-K2.7-Code",
       "displayName": "Kimi K2.7 Code (HF)",
       "intelligenceRank": 3,
@@ -4173,33 +4146,6 @@
       "contextWindow": 262144,
       "enabled": true,
       "supportsVision": false,
-      "supportsTools": true,
-      "quirks": [
-        {
-          "slug": "hf-tiny-credit",
-          "title": "Small $0.10/month routed credit",
-          "body": "HuggingFace Inference Providers grants only ~$0.10/month of routed credit on the free tier (PRO is $2/month). Enough for light experimentation; exhausts quickly. Credits apply only to HF-routed requests.",
-          "severity": "warning"
-        }
-      ]
-    },
-    {
-      "platform": "huggingface",
-      "modelId": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
-      "displayName": "Llama 4 Maverick (HF)",
-      "intelligenceRank": 10,
-      "speedRank": 7,
-      "sizeLabel": "Large",
-      "limits": {
-        "rpm": null,
-        "rpd": null,
-        "tpm": null,
-        "tpd": null
-      },
-      "monthlyTokenBudget": "~100-500K",
-      "contextWindow": 1048576,
-      "enabled": true,
-      "supportsVision": true,
       "supportsTools": true,
       "quirks": [
         {
@@ -5595,34 +5541,6 @@
       },
       "monthlyTokenBudget": "~100-500K",
       "contextWindow": 131072,
-      "enabled": true,
-      "supportsVision": false,
-      "supportsTools": true,
-      "quirks": [
-        {
-          "slug": "hf-tiny-credit",
-          "title": "Small $0.10/month routed credit",
-          "body": "HuggingFace Inference Providers grants only ~$0.10/month of routed credit on the free tier (PRO is $2/month). Enough for light experimentation; exhausts quickly. Credits apply only to HF-routed requests.",
-          "severity": "warning"
-        }
-      ],
-      "premiumSince": "2026-07-28T14:41:39.000Z"
-    },
-    {
-      "platform": "huggingface",
-      "modelId": "tencent/Hy3",
-      "displayName": "Tencent Hy3 (HF)",
-      "intelligenceRank": 8,
-      "speedRank": 9,
-      "sizeLabel": "Frontier",
-      "limits": {
-        "rpm": null,
-        "rpd": null,
-        "tpm": null,
-        "tpd": null
-      },
-      "monthlyTokenBudget": "~100-500K",
-      "contextWindow": 262144,
       "enabled": true,
       "supportsVision": false,
       "supportsTools": true,
@@ -15232,6 +15150,53 @@
       "enabled": true,
       "supportsVision": false,
       "supportsTools": true
+    },
+    {
+      "platform": "novai",
+      "modelId": "glm-4.1v-thinking-flash",
+      "displayName": "GLM 4 1V Thinking Flash",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 200,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": null,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "novai",
+      "modelId": "glm-4.6v-flash",
+      "displayName": "GLM 4.6V Flash (NovAI)",
+      "intelligenceRank": 97,
+      "speedRank": 4,
+      "sizeLabel": "Small",
+      "limits": {
+        "rpm": 5,
+        "rpd": 10,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "10 shared free-model calls/day; resets 00:00 UTC+8",
+      "contextWindow": null,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": false,
+      "premiumSince": "2026-11-02T19:36:45.810Z",
+      "quirks": [
+        {
+          "slug": "nov02-novai-glm-4.6v-flash",
+          "title": "Shared daily free allowance",
+          "severity": "info",
+          "body": "10 free-model calls per day shared across NovAI free models, 5 RPM; resets at 00:00 UTC+8. Chat and streaming tested 2026-11-02. Vision and tools are not enabled until tested. https://www.aiapi-pro.com/free/index.html"
+        }
+      ]
     }
   ],
   "quirks": [
