@@ -115,6 +115,8 @@ export const PLATFORMS: PlatformCatalogEntry[] = [
   { value: 'zro', label: 'Zro MoonMath (daily DeepSeek/GLM)', url: 'https://zro.moonmath.ai' },
   { value: 'novai', label: 'NovAI (5 free models/day + video)', url: 'https://aiapi-pro.com' },
   { value: 'kenari', label: 'Kenari (:free pool, 1M nemotron/ERNIE)', url: 'https://kenari.id' },
+  // Gizmo：www 子域 DNS 解析不稳，裸域直连/代理均可达；SPA 站点注册入口在页面内
+  { value: 'gizmo', label: 'Gizmo (6 free :free models)', url: 'https://gizmoplatforms.com' },
 ]
 
 // Registry shape of GET /api/keys/providers (server owns the contract).
