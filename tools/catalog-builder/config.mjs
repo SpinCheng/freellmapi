@@ -71,6 +71,8 @@ export const PROVIDERS = {
   novai:          { base: 'https://aiapi-pro.com/v1', style: 'openai', autoAdd: true, filter: (id) => ['glm-4.7-flash', 'glm-4.6v-flash', 'glm-4.1v-thinking-flash'].includes(id) },
   // Kenari：103 行目录仅 11 个 :free 免费（其余 IDR 计费），filter 锁死 :free 后缀
   kenari:         { base: 'https://kenari.id/v1', style: 'openai', autoAdd: true, filter: (id) => id.endsWith(':free') },
+  // Gizmo：:free 后缀免费档（qwen3.8-27b:free Frontier + 1M nemotron 系）
+  gizmo:          { base: 'https://api.gizmoplatforms.com/api/v1', style: 'openai', autoAdd: true, filter: (id) => id.endsWith(':free') },
 };
 
 export const OPENROUTER_PUBLIC_URL = 'https://openrouter.ai/api/v1/models';

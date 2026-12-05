@@ -578,6 +578,12 @@ register(new OpenAICompatProvider({
   name: 'Kenari',
   baseUrl: 'https://kenari.id/v1',
 }));
+// Gizmo — 聚合站，:free 后缀 6 模型（1M nemotron 系 + qwen3.8-27b:free）
+register(new OpenAICompatProvider({
+  platform: 'gizmo',
+  name: 'Gizmo',
+  baseUrl: 'https://api.gizmoplatforms.com/api/v1',
+}));
 
 // iFlytek Spark (讯飞星火). Auth is the console APIPassword as a Bearer token;
 // the Lite model is the free one.

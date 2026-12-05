@@ -236,6 +236,8 @@ export type Platform =
   | 'novai'
   // Kenari — 印尼聚合站 :free 档 (https://kenari.id/v1)
   | 'kenari'
+  // Gizmo — 聚合站 :free 档 (https://api.gizmoplatforms.com/api/v1)
+  | 'gizmo'
   // User-configured OpenAI-compatible endpoint (llama.cpp, LM Studio, vLLM,
   // Ollama, any base_url). The endpoint URL lives on the api_keys row; see #117.
   | 'custom';
