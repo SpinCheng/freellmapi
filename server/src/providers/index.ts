@@ -563,6 +563,14 @@ register(new OpenAICompatProvider({
   name: 'Zro (MoonMath.ai)',
   baseUrl: 'https://zro.moonmath.ai/v1',
 }));
+// NovAI (aiapi-pro.com) — 105+ 模型转售站；免费档=5 个中国模型每日 10 次
+// （GLM-4.7/4.6V/4.1V-Thinking-Flash + CogView3/CogVideoX-Flash），其余全部
+// 消耗 $2 注册赠金后转付费——fetch 用 filter 锁死免费集，autoAdd 严禁放开。
+register(new OpenAICompatProvider({
+  platform: 'novai',
+  name: 'NovAI',
+  baseUrl: 'https://aiapi-pro.com/v1',
+}));
 
 // iFlytek Spark (讯飞星火). Auth is the console APIPassword as a Bearer token;
 // the Lite model is the free one.
