@@ -1,9 +1,9 @@
 {
-  "version": "2026.12.05T45514",
-  "generatedAt": "2026-12-05T12:38:34.748Z",
+  "version": "2026.12.05T47978",
+  "generatedAt": "2026-12-05T13:19:38.050Z",
   "tier": "monthly",
   "counts": {
-    "models": 633,
+    "models": 638,
     "quirks": 34
   },
   "platforms": [
@@ -7522,25 +7522,6 @@
       "limits": {
         "rpm": 10,
         "rpd": 200,
-        "tpm": 250000,
-        "tpd": null
-      },
-      "monthlyTokenBudget": "~10M",
-      "contextWindow": 131072,
-      "enabled": true,
-      "supportsVision": false,
-      "supportsTools": true
-    },
-    {
-      "platform": "google",
-      "modelId": "deep-research-pro-preview-12-2025",
-      "displayName": "Deep Research PRO Preview 12 2025",
-      "intelligenceRank": 5,
-      "speedRank": 5,
-      "sizeLabel": "Free",
-      "limits": {
-        "rpm": 5,
-        "rpd": 50,
         "tpm": 250000,
         "tpd": null
       },
@@ -15426,6 +15407,120 @@
           "body": "10 shared free-model calls/day; resets 00:00 UTC+8. Image generation tested through the app adapter November 3, 2026. One 1024x1024 image per request; output is validated and normalized to PNG base64. Requires app v0.16.18 or newer. https://www.aiapi-pro.com/free/index.html"
         }
       ]
+    },
+    {
+      "platform": "google",
+      "modelId": "gemini-omni-1.2-flash",
+      "displayName": "Gemini Omni 1 2 Flash",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 10,
+        "rpd": 500,
+        "tpm": 250000,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~10M",
+      "contextWindow": 131072,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "google",
+      "modelId": "gemini-4-carbon",
+      "displayName": "Gemini 4 Carbon",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 10,
+        "rpd": 200,
+        "tpm": 250000,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~10M",
+      "contextWindow": 1048576,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "google",
+      "modelId": "gemini-4-hydrogen",
+      "displayName": "Gemini 4 Hydrogen",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 10,
+        "rpd": 200,
+        "tpm": 250000,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~10M",
+      "contextWindow": 1048576,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "google",
+      "modelId": "gemini-4-neon",
+      "displayName": "Gemini 4 Neon",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 10,
+        "rpd": 200,
+        "tpm": 250000,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~10M",
+      "contextWindow": 1048576,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "100milionseek",
+      "modelId": "deepseek-v4.1-flash-free",
+      "displayName": "deepseek-v4.1-flash-free",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 5,
+        "rpd": null,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": null,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "100milionseek",
+      "modelId": "jev-1.13-free",
+      "displayName": "jev-1.13-free",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 5,
+        "rpd": null,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": null,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
     }
   ],
   "quirks": [
