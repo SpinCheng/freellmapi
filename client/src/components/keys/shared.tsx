@@ -1,5 +1,8 @@
 import type { ApiKeyModel, Platform, ProviderQuotaState } from '../../../../shared/types'
 import { ExternalLink } from 'lucide-react'
+import { useMemo } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { apiFetch } from '@/lib/api'
 import { useI18n } from '@/i18n'
 
 // Small "Get API key" external link shown next to a provider (#137).
@@ -19,13 +22,28 @@ export function GetKeyLink({ url }: { url: string }) {
   )
 }
 
+// ── Curated presentation data, NOT an availability list ────────────────────
+// The authoritative platform set is the server's provider registry, surfaced
+// through GET /api/keys/providers. This array only carries what the registry
+// does not: signup notes and key-management URLs. A provider present in the
+// registry but missing here still renders everywhere via usePlatformCatalog()
+// (registry name, no signup link) — keeping a second hand-written copy of the
+// platform list was how the Keys page went blind to Qiniu while the Models
+// page (which reads the DB) showed it fine.
+export interface PlatformCatalogEntry {
+  value: Platform
+  label: string
+  url: string
+  keyless?: boolean
+}
+
 // `url` points to each provider's key-management / signup page so the Keys page
 // can show a "Get API key" shortcut (#137). OpenCode Zen's key is free from
 // opencode.ai/auth — no card needed; billing only applies to paid models (#128).
 // `keyless: true` providers (Kilo's anonymous free tier) need no API key — the
 // form disables the key field and submits a sentinel the backend stores so
 // routing treats the platform as configured.
-export const PLATFORMS: { value: Platform; label: string; url: string; keyless?: boolean }[] = [
+export const PLATFORMS: PlatformCatalogEntry[] = [
   { value: 'google', label: 'Google AI Studio', url: 'https://aistudio.google.com/apikey' },
   { value: 'groq', label: 'Groq', url: 'https://console.groq.com/keys' },
   { value: 'cerebras', label: 'Cerebras', url: 'https://cloud.cerebras.ai' },
@@ -78,7 +96,42 @@ export const PLATFORMS: { value: Platform; label: string; url: string; keyless?:
   // against token.sensenova.cn/v1 (the native api.sensenova.cn host 403s
   // code 7 for these keys) — see server/src/providers OpenAICompat entry.
   { value: 'sensenova', label: 'SenseNova 商汤日日新 (Token Plan)', url: 'https://console.sensecore.cn' },
+  // Qiniu AI Token API: console-managed sk- token, OpenAI-compatible at
+  // api.qnaigc.com/v1. Curated entry is optional — without it the provider
+  // still renders from the registry with no signup link.
+  { value: 'qiniu', label: 'Qiniu AI Token API (七牛)', url: 'https://portal.qiniu.com' },
 ]
+
+// Registry shape of GET /api/keys/providers (server owns the contract).
+interface RegistryProvider {
+  platform: string
+  name: string
+  keyless: boolean
+}
+
+// The platform list every Keys-page picker renders: curated entries first (in
+// curated order), then any registry provider the curated list has not caught
+// up with, labelled by its registry name. Keeps one source of truth — a new
+// provider registration shows up here without a client edit.
+export function mergePlatformCatalog(
+  registry: RegistryProvider[] | undefined,
+): PlatformCatalogEntry[] {
+  const curatedValues = new Set(PLATFORMS.map(p => p.value))
+  const extras = (registry ?? [])
+    .filter(p => p.platform !== 'custom' && !curatedValues.has(p.platform as Platform))
+    .map(p => ({ value: p.platform as Platform, label: p.name, url: '', keyless: p.keyless }))
+  return [...PLATFORMS, ...extras]
+}
+
+export function usePlatformCatalog(): PlatformCatalogEntry[] {
+  // Shares the ['keys-providers'] cache with the checklist strip — no extra
+  // request beyond what the Providers tab already makes.
+  const { data } = useQuery<{ providers: RegistryProvider[] }>({
+    queryKey: ['keys-providers'],
+    queryFn: () => apiFetch('/api/keys/providers'),
+  })
+  return useMemo(() => mergePlatformCatalog(data?.providers), [data])
+}
 
 // 'custom' is configured through its own form (base URL + model), not the
 // generic key dropdown — but it still appears in the grouped provider list.

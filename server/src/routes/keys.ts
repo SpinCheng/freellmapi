@@ -18,22 +18,25 @@ import { probeEmbeddingDimensions, registerCustomEmbeddingModel } from '../servi
 import { endpointScopeForBaseUrl, normalizeBaseUrl } from '../lib/endpoint-scope.js';
 import { recordCustomModelTombstone } from '../services/custom-model-tombstone.js';
 import type { Db } from '../db/types.js';
+import type { Platform } from '@freellmapi/shared/types.js';
 import { parseModelScope } from '../lib/model-scope.js';
 import { KEY_PROXY_URL_ERROR, KEY_PROXY_URL_MAX, decryptProxyUrl, encryptProxyUrl, isValidKeyProxyUrl, maskProxyUrl } from '../lib/key-proxy.js';
 
 export const keysRouter = Router();
 
-// Active providers — must match providers/index.ts registrations + shared/types.ts Platform.
-// Moonshot and MiniMax direct integrations were dropped in V4. HuggingFace
-// was dropped in V4 and re-added in V13 via the router.huggingface.co route.
-// SambaNova was dropped in V23 (free tier permanently retired).
-const PLATFORMS = [
-  'google', 'groq', 'cerebras', 'sail', 'bai', 'nvidia', 'mistral',
-  'openrouter', 'github', 'cohere', 'cloudflare', 'zhipu', 'ollama',
-  'kilo', 'pollinations', 'llm7', 'huggingface', 'opencode', 'ovh', 'agnes', 'reka', 'siliconflow',
-  'routeway', 'bazaarlink', 'ainative', 'aion', 'anyapi', 'requesty', 'navy', 'nara', 'sealion', 'orcarouter', 'unorouter', 'xkiro', 'modelscope',
-  'qianfan', 'volcengine', 'longcat', 'xfyun', 'aihorde', 'custom',
-] as const;
+// Active providers — derived from the provider registry (providers/index.ts),
+// the single source of truth. This used to be a hand-written copy and it went
+// stale twice: Qiniu shipped in the registry and catalog but every key mutation
+// here rejected it (the Models page read the DB, the Keys page read this list),
+// and sensenova had the same latent gap. 'custom' is a registered provider too.
+const PLATFORMS: readonly Platform[] = getAllProviders().map(p => p.platform);
+const PLATFORM_SET = new Set<string>(PLATFORMS);
+
+// z.enum needs a literal tuple, so registry-derived platforms validate through
+// a refine; the predicate narrows the parsed type back to Platform.
+const platformSchema = z.string().refine((v): v is Platform => PLATFORM_SET.has(v), {
+  message: 'Unsupported platform',
+});
 
 const ALLOWED_IMPORT_EXTENSIONS = new Set(['.env', '.json', '.jsonc', '.md', '.txt', '.csv']);
 
@@ -59,7 +62,7 @@ const upload = multer({
 const proxyUrlSchema = z.string().max(KEY_PROXY_URL_MAX).refine(isValidKeyProxyUrl, { message: KEY_PROXY_URL_ERROR });
 
 const addKeySchema = z.object({
-  platform: z.enum(PLATFORMS),
+  platform: platformSchema,
   key: z.string().optional(),
   label: z.string().optional(),
   proxyUrl: proxyUrlSchema.optional(),
@@ -81,7 +84,7 @@ const updateKeySchema = z.object({
 const importKeySchema = z.object({
   keyName: z.string().optional(),
   keyValue: z.string().min(1),
-  platform: z.enum(PLATFORMS),
+  platform: platformSchema,
   // A custom row names an ENDPOINT, so it only means something with the URL
   // the export file carried alongside it (#687).
   baseUrl: z.string().optional(),
@@ -137,7 +140,7 @@ function splitRawKey(rawKey: string) {
   };
 }
 
-function insertImportedKey(platform: (typeof PLATFORMS)[number], keyName: string, keyValue: string) {
+function insertImportedKey(platform: Platform, keyName: string, keyValue: string) {
   if (platform === 'custom') {
     throw new Error('Custom providers must be added with a base URL');
   }
@@ -1184,7 +1187,7 @@ keysRouter.post('/import', (req: Request, res: Response, next: NextFunction) => 
           skipped.push(keyName);
           continue;
         }
-        const platformParse = z.enum(PLATFORMS).safeParse(parsedKey.platform);
+        const platformParse = platformSchema.safeParse(parsedKey.platform);
         if (!platformParse.success) {
           skipped.push(keyName);
           continue;
@@ -1477,7 +1480,7 @@ keysRouter.delete('/:id', (req: Request, res: Response) => {
 // Toggle all keys for a platform
 keysRouter.patch('/platform/:platform', (req: Request, res: Response) => {
   const platform = req.params.platform as string;
-  if (!(PLATFORMS as readonly string[]).includes(platform)) {
+  if (!PLATFORM_SET.has(platform)) {
     res.status(400).json({ error: { message: `Invalid platform '${platform}'` } });
     return;
   }

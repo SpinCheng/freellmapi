@@ -23,7 +23,7 @@ import { formatSqliteUtcToLocalTime } from '@/lib/utils'
 import { useI18n } from '@/i18n'
 import { toast } from '@/lib/toast'
 import {
-  PLATFORMS,
+  usePlatformCatalog,
   CUSTOM_GROUP,
   CUSTOM_MODEL_KIND_LABEL,
   customModelDeleteKey,
@@ -277,7 +277,12 @@ export function ProviderList({ onAddKey }: { onAddKey: () => void }) {
   for (const k of healthData?.keys ?? []) healthKeyMap.set(k.id, k)
   const statusOf = (k: ApiKey) => healthKeyMap.get(k.id)?.status ?? k.status
 
-  const grouped = [...PLATFORMS, CUSTOM_GROUP].map(p => ({
+  // Registry-aware platform list: curated entries first, then any provider the
+  // server registered that the curated list hasn't caught up with (a stale
+  // copy here once hid Qiniu entirely while the Models page showed it).
+  const platformCatalog = usePlatformCatalog()
+
+  const grouped = [...platformCatalog, CUSTOM_GROUP].map(p => ({
     ...p,
     keys: keys.filter(k => k.platform === p.value),
   })).filter(p => p.keys.length > 0)

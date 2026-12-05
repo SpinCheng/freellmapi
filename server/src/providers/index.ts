@@ -494,6 +494,70 @@ register(new OpenAICompatProvider({
   baseUrl: 'https://api.qnaigc.com/v1',
 }));
 
+// ── 2026-10-28 官方目录迁移批（10 家，baseUrl 取自上游 tashfeenahmed/freellmapi
+//    main 分支 server/src/providers/*.ts）。模型行经 tools/catalog-builder 的
+//    import-official.mjs 从官方 v2026.10.27 快照导入；各家 key 由用户注册。──
+// ACLIDE — 法国商业聚合网关，€20/月免费额度免卡（OpenAI + Anthropic 双兼容）
+register(new OpenAICompatProvider({
+  platform: 'aclide',
+  name: 'ACLIDE',
+  baseUrl: 'https://aclide.com/v1',
+}));
+// Api.Airforce — 轻量免费档（1000 req/天，1 req/min）
+register(new OpenAICompatProvider({
+  platform: 'airforce',
+  name: 'Api.Airforce',
+  baseUrl: 'https://api.airforce/v1',
+}));
+// CLōD — 共享日额度聚合器（Gemma/GPT-OSS 平替）
+register(new OpenAICompatProvider({
+  platform: 'clod',
+  name: 'CLōD',
+  baseUrl: 'https://api.clod.io/v1',
+}));
+// DreamPrompting — 500K tokens/天 + 5000 req/天聚合器
+register(new OpenAICompatProvider({
+  platform: 'dreamprompting',
+  name: 'DreamPrompting',
+  baseUrl: 'https://dreamprompting.com/api/v1',
+}));
+// ElectronHub — $0.25/周共享循环信用聚合器
+register(new OpenAICompatProvider({
+  platform: 'electronhub',
+  name: 'ElectronHub',
+  baseUrl: 'https://api.electronhub.ai/v1',
+}));
+// Moondream — 专用视觉模型（9B MoE/2B 激活，point/detection 坐标输出）
+register(new OpenAICompatProvider({
+  platform: 'moondream',
+  name: 'Moondream',
+  baseUrl: 'https://api.moondream.ai/v1',
+}));
+// AMD Radeon — 官方每日循环账户额度（DeepSeek-V4-Flash / Qwen3.8-Flash-Next）
+register(new OpenAICompatProvider({
+  platform: 'radeon',
+  name: 'AMD Radeon',
+  baseUrl: 'https://developer.amd.com.cn/radeon/api/v1',
+}));
+// Router9 — 共享单模型聚合器（minimax-m3 等，2 万 credits/月）
+register(new OpenAICompatProvider({
+  platform: 'router9',
+  name: 'Router9',
+  baseUrl: 'https://api.router9.com/v1',
+}));
+// Septor Labs — hermes-3-405b-free 等共享免费档
+register(new OpenAICompatProvider({
+  platform: 'septor',
+  name: 'Septor Labs',
+  baseUrl: 'https://api.septorlabs.com/v1',
+}));
+// Waterfall — nemotron 系共享免费档
+register(new OpenAICompatProvider({
+  platform: 'waterfall',
+  name: 'Waterfall',
+  baseUrl: 'https://api.getwaterfall.org/v1',
+}));
+
 // iFlytek Spark (讯飞星火). Auth is the console APIPassword as a Bearer token;
 // the Lite model is the free one.
 register(new OpenAICompatProvider({

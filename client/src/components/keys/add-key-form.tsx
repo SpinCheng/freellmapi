@@ -12,7 +12,7 @@ import { useI18n } from '@/i18n'
 import { toast } from '@/lib/toast'
 import type { FallbackEntry } from '@/lib/routing'
 import { scopeCandidates, shouldOfferModelPicker, type ScopeCandidate } from '@/lib/model-scope-selection'
-import { GetKeyLink, PLATFORMS } from './shared'
+import { GetKeyLink, usePlatformCatalog } from './shared'
 
 /** A key that just landed, plus the models the picker should offer for it.
  *  Only produced when the picker is actually worth showing (#657) — otherwise
@@ -50,10 +50,11 @@ export function AddKeyForm({ onSuccess, initialPlatform }: { onSuccess: (offer?:
   // #707: the platform dropdown had no search and no way to skip providers that
   // already have keys, which is painful at thirty-odd entries. The shared
   // ModelCombobox already does search + arrow keys, so this reuses it and only
-  // supplies the options. PLATFORMS keeps its curated order — it is sorted by
+  // supplies the options. The catalog keeps its curated order — it is sorted by
   // recommendation, not alphabetically — and the search box handles "find it
   // fast". The added/not-added split reads the same ['keys'] query the
   // Providers tab owns, so it costs no extra request.
+  const platformCatalog = usePlatformCatalog()
   const { data: keys = [] } = useQuery<ApiKey[]>({
     queryKey: ['keys'],
     queryFn: () => apiFetch('/api/keys'),
@@ -78,7 +79,7 @@ export function AddKeyForm({ onSuccess, initialPlatform }: { onSuccess: (offer?:
   // too small or not loaded — returns undefined, and the add stays silent.
   function scopeOffer(keyId: number | undefined, added: string): AddedKeyScopeOffer | undefined {
     if (typeof keyId !== 'number') return undefined
-    const provider = PLATFORMS.find(p => p.value === added)
+    const provider = platformCatalog.find(p => p.value === added)
     // Keyless gateways are excluded from scope editing on the key row too — no
     // credential means nothing was bought per model group.
     if (!provider || provider.keyless) return undefined
@@ -88,7 +89,7 @@ export function AddKeyForm({ onSuccess, initialPlatform }: { onSuccess: (offer?:
   }
 
   const platformOptions = useMemo(
-    () => PLATFORMS
+    () => platformCatalog
       // The selected provider always stays listed, so hiding added ones never
       // blanks out the trigger label.
       .filter(p => !hideAdded || !addedPlatforms.has(p.value) || p.value === platform)
@@ -97,7 +98,7 @@ export function AddKeyForm({ onSuccess, initialPlatform }: { onSuccess: (offer?:
         label: p.label,
         sub: addedPlatforms.has(p.value) ? t('keys.discoverAlreadyAdded') : undefined,
       })),
-    [hideAdded, addedPlatforms, platform, t],
+    [platformCatalog, hideAdded, addedPlatforms, platform, t],
   )
 
   const addKey = useMutation({
@@ -136,7 +137,7 @@ export function AddKeyForm({ onSuccess, initialPlatform }: { onSuccess: (offer?:
   })
 
   const needsAccountId = platform === 'cloudflare'
-  const isKeyless = PLATFORMS.find(p => p.value === platform)?.keyless ?? false
+  const isKeyless = platformCatalog.find(p => p.value === platform)?.keyless ?? false
   // Cloudflare pairs each token with an account id, and keyless providers have
   // nothing to paste, so neither can take a list.
   const canPasteSeveral = !isKeyless && !needsAccountId
@@ -206,7 +207,7 @@ export function AddKeyForm({ onSuccess, initialPlatform }: { onSuccess: (offer?:
           />
           {addAttempted && <FieldError error={platformError} />}
           {(() => {
-            const sel = PLATFORMS.find(p => p.value === platform)
+            const sel = platformCatalog.find(p => p.value === platform)
             return sel?.url ? <div className="pt-0.5"><GetKeyLink url={sel.url} /></div> : null
           })()}
         </div>

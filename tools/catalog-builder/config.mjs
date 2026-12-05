@@ -52,6 +52,18 @@ export const PROVIDERS = {
   aihorde:     { base: 'https://aihorde.net/api/v2', style: 'aihorde', autoAdd: false, trustListing: false },
   sensenova:   { base: 'https://token.sensenova.cn/v1', style: 'openai', autoAdd: true },
   qiniu:       { base: 'https://api.qnaigc.com/v1', style: 'openai', autoAdd: true },
+  // ── 2026-10-28 官方目录迁移批（key 待注册；拿到 key 前 fetch 失败=不增删，安全）──
+  // 聚合器/共享池平台一律 filter :free 或 free 关键词，防止付费行混入
+  aclide:         { base: 'https://aclide.com/v1', style: 'openai', autoAdd: true, filter: (id) => /free/i.test(id) },
+  airforce:       { base: 'https://api.airforce/v1', style: 'openai', autoAdd: true },
+  clod:           { base: 'https://api.clod.io/v1', style: 'openai', autoAdd: true },
+  dreamprompting: { base: 'https://dreamprompting.com/api/v1', style: 'openai', autoAdd: true },
+  electronhub:    { base: 'https://api.electronhub.ai/v1', style: 'openai', autoAdd: true, filter: (id) => /free/i.test(id) },
+  moondream:      { base: 'https://api.moondream.ai/v1', style: 'openai', autoAdd: true },
+  radeon:         { base: 'https://developer.amd.com.cn/radeon/api/v1', style: 'openai', autoAdd: true },
+  router9:        { base: 'https://api.router9.com/v1', style: 'openai', autoAdd: true },
+  septor:         { base: 'https://api.septorlabs.com/v1', style: 'openai', autoAdd: true, filter: (id) => /free/i.test(id) },
+  waterfall:      { base: 'https://api.getwaterfall.org/v1', style: 'openai', autoAdd: true, filter: (id) => /free/i.test(id) },
 };
 
 export const OPENROUTER_PUBLIC_URL = 'https://openrouter.ai/api/v1/models';

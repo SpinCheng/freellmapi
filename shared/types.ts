@@ -209,6 +209,27 @@ export type Platform =
   | 'sensenova'
   // Qiniu AI Token API (七牛云) — OpenAI-compatible, free -free suffix models
   | 'qiniu'
+  // ── 2026-10-28 官方目录迁移批（模型行来自官方 v2026.10.27 快照，key 待注册）──
+  // ACLIDE — 商业聚合网关 (https://aclide.com/v1)，€20/月免费额度
+  | 'aclide'
+  // Api.Airforce — 轻量免费档 (https://api.airforce/v1)，1 req/min
+  | 'airforce'
+  // CLōD — 共享日额度聚合器 (https://api.clod.io/v1)
+  | 'clod'
+  // DreamPrompting — 500K tok/天聚合器 (https://dreamprompting.com/api/v1)
+  | 'dreamprompting'
+  // ElectronHub — 共享循环信用聚合器 (https://api.electronhub.ai/v1)
+  | 'electronhub'
+  // Moondream — 专用视觉模型 (https://api.moondream.ai/v1)
+  | 'moondream'
+  // AMD Radeon — 每日循环额度 (https://developer.amd.com.cn/radeon/api/v1)
+  | 'radeon'
+  // Router9 — 共享单模型聚合器 (https://api.router9.com/v1)
+  | 'router9'
+  // Septor Labs — hermes-3-405b-free 等共享免费档 (https://api.septorlabs.com/v1)
+  | 'septor'
+  // Waterfall — nemotron 系共享免费档 (https://api.getwaterfall.org/v1)
+  | 'waterfall'
   // User-configured OpenAI-compatible endpoint (llama.cpp, LM Studio, vLLM,
   // Ollama, any base_url). The endpoint URL lives on the api_keys row; see #117.
   | 'custom';

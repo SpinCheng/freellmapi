@@ -10,7 +10,7 @@ import type { ImportKey, ImportSelectedResponse, Platform, PreviewKey, PreviewRe
 import { Upload } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import { toast } from '@/lib/toast'
-import { CUSTOM_GROUP, PLATFORMS } from './shared'
+import { CUSTOM_GROUP, usePlatformCatalog } from './shared'
 
 interface ImportRow extends PreviewKey {
   selected: boolean
@@ -29,12 +29,13 @@ export function ImportKeysSection({ onImported }: { onImported?: () => void } = 
   const [rows, setRows] = useState<ImportRow[]>([])
   const [skipped, setSkipped] = useState<string[]>([])
 
-  // 'custom' is not one of PLATFORMS — it is configured through its own form,
-  // so it is deliberately absent from the generic provider dropdown. An
-  // imported row is the one case where it belongs there: the file already
+  // 'custom' is not one of the platform catalog — it is configured through its
+  // own form, so it is deliberately absent from the generic provider dropdown.
+  // An imported row is the one case where it belongs there: the file already
   // names the endpoint, and without the option the row can never be selected
   // and the endpoint can never be restored (#687).
-  const importablePlatforms = [...PLATFORMS.filter(p => !p.keyless), CUSTOM_GROUP]
+  const platformCatalog = usePlatformCatalog()
+  const importablePlatforms = [...platformCatalog.filter(p => !p.keyless), CUSTOM_GROUP]
 
   function platformFromPreview(key: PreviewKey): Platform | '' {
     // A custom row is only importable with its base URL; there is nowhere to
