@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.05T40794",
-  "generatedAt": "2026-12-05T11:19:54.030Z",
+  "version": "2026.12.05T41680",
+  "generatedAt": "2026-12-05T11:32:53.770Z",
   "tier": "monthly",
   "counts": {
     "models": 622,
@@ -15946,5 +15946,15 @@
       "premiumSince": "2026-08-05T15:29:52.000Z"
     }
   ],
-  "videoModels": []
+  "videoModels": [
+    {
+      "platform": "novai",
+      "modelId": "cogvideox-flash",
+      "displayName": "CogVideoX Flash (NovAI)",
+      "enabled": true,
+      "premiumSince": "2026-11-01T22:03:45.407Z",
+      "priority": 4,
+      "quotaLabel": "Five free video generations/day within ten shared free-model calls/day; no card or top-up. Resets 00:00 UTC+8. Watermarked on never-topped-up accounts."
+    }
+  ]
 }
