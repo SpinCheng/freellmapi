@@ -69,6 +69,8 @@ export const PROVIDERS = {
   // NovAI：/models 是 119 行全量转售目录（付费为主，消耗 $2 赠金），filter 锁死官方免费档
   // 5 件套（chat 3 + cogview/cogvideox 媒体类不进 chat 表）。autoAdd 严禁放开。
   novai:          { base: 'https://aiapi-pro.com/v1', style: 'openai', autoAdd: true, filter: (id) => ['glm-4.7-flash', 'glm-4.6v-flash', 'glm-4.1v-thinking-flash'].includes(id) },
+  // Kenari：103 行目录仅 11 个 :free 免费（其余 IDR 计费），filter 锁死 :free 后缀
+  kenari:         { base: 'https://kenari.id/v1', style: 'openai', autoAdd: true, filter: (id) => id.endsWith(':free') },
 };
 
 export const OPENROUTER_PUBLIC_URL = 'https://openrouter.ai/api/v1/models';

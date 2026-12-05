@@ -571,6 +571,13 @@ register(new OpenAICompatProvider({
   name: 'NovAI',
   baseUrl: 'https://aiapi-pro.com/v1',
 }));
+// Kenari — 印尼聚合站，:free 后缀 11 模型（含 1M 上下文 nemotron/ERNIE 系），
+// 其余 90+ 行为 IDR 计费付费路由——fetch 用 filter 锁死 :free。
+register(new OpenAICompatProvider({
+  platform: 'kenari',
+  name: 'Kenari',
+  baseUrl: 'https://kenari.id/v1',
+}));
 
 // iFlytek Spark (讯飞星火). Auth is the console APIPassword as a Bearer token;
 // the Lite model is the free one.

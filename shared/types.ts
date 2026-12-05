@@ -234,6 +234,8 @@ export type Platform =
   | 'zro'
   // NovAI (aiapi-pro.com) — 转售站免费档 5 模型每日 10 次 (https://aiapi-pro.com/v1)
   | 'novai'
+  // Kenari — 印尼聚合站 :free 档 (https://kenari.id/v1)
+  | 'kenari'
   // User-configured OpenAI-compatible endpoint (llama.cpp, LM Studio, vLLM,
   // Ollama, any base_url). The endpoint URL lives on the api_keys row; see #117.
   | 'custom';

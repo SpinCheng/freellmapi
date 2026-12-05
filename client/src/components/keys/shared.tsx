@@ -114,6 +114,7 @@ export const PLATFORMS: PlatformCatalogEntry[] = [
   // ── 12 月注册批 ──
   { value: 'zro', label: 'Zro MoonMath (daily DeepSeek/GLM)', url: 'https://zro.moonmath.ai' },
   { value: 'novai', label: 'NovAI (5 free models/day + video)', url: 'https://aiapi-pro.com' },
+  { value: 'kenari', label: 'Kenari (:free pool, 1M nemotron/ERNIE)', url: 'https://kenari.id' },
 ]
 
 // Registry shape of GET /api/keys/providers (server owns the contract).
