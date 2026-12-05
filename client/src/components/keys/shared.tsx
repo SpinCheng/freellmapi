@@ -100,6 +100,20 @@ export const PLATFORMS: PlatformCatalogEntry[] = [
   // api.qnaigc.com/v1. Curated entry is optional — without it the provider
   // still renders from the registry with no signup link.
   { value: 'qiniu', label: 'Qiniu AI Token API (七牛)', url: 'https://portal.qiniu.com' },
+  // ── 2026-10-28 官方目录迁移批（注册链接为主域名，未逐一核实控制台路径）──
+  { value: 'aclide', label: 'ACLIDE (€20/mo free credits)', url: 'https://aclide.com' },
+  { value: 'airforce', label: 'Api.Airforce (free, 1 req/min)', url: 'https://www.api.airforce' },
+  { value: 'clod', label: 'CLōD (daily shared quota)', url: 'https://clod.io' },
+  { value: 'dreamprompting', label: 'DreamPrompting (500K tok/day)', url: 'https://dreamprompting.com' },
+  { value: 'electronhub', label: 'ElectronHub ($0.25/wk credits)', url: 'https://electronhub.ai' },
+  { value: 'moondream', label: 'Moondream (vision, 5000 req/day)', url: 'https://moondream.ai' },
+  { value: 'radeon', label: 'AMD Radeon (daily free quota)', url: 'https://developer.amd.com.cn/radeon' },
+  { value: 'router9', label: 'Router9 (monthly credits)', url: 'https://router9.com' },
+  { value: 'septor', label: 'Septor Labs (hermes-405b-free)', url: 'https://www.septorlabs.com' },
+  { value: 'waterfall', label: 'Waterfall (nemotron free pool)', url: 'https://www.getwaterfall.org' },
+  // ── 12 月注册批 ──
+  { value: 'zro', label: 'Zro MoonMath (daily DeepSeek/GLM)', url: 'https://zro.moonmath.ai' },
+  { value: 'novai', label: 'NovAI (5 free models/day + video)', url: 'https://aiapi-pro.com' },
 ]
 
 // Registry shape of GET /api/keys/providers (server owns the contract).
