@@ -64,6 +64,8 @@ export const PROVIDERS = {
   router9:        { base: 'https://api.router9.com/v1', style: 'openai', autoAdd: true },
   septor:         { base: 'https://api.septorlabs.com/v1', style: 'openai', autoAdd: true, filter: (id) => /free/i.test(id) },
   waterfall:      { base: 'https://api.getwaterfall.org/v1', style: 'openai', autoAdd: true, filter: (id) => /free/i.test(id) },
+  // Zro：/models 仅列免费 DeepSeek 行（2026-12-05 实测），无需 filter
+  zro:            { base: 'https://zro.moonmath.ai/v1', style: 'openai', autoAdd: true },
 };
 
 export const OPENROUTER_PUBLIC_URL = 'https://openrouter.ai/api/v1/models';

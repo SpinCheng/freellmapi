@@ -557,6 +557,12 @@ register(new OpenAICompatProvider({
   name: 'Waterfall',
   baseUrl: 'https://api.getwaterfall.org/v1',
 }));
+// Zro (MoonMath.ai) — 每日重置的免费 DeepSeek 路由（/models 仅列免费行，2026-12-05 零余额实测 200）
+register(new OpenAICompatProvider({
+  platform: 'zro',
+  name: 'Zro (MoonMath.ai)',
+  baseUrl: 'https://zro.moonmath.ai/v1',
+}));
 
 // iFlytek Spark (讯飞星火). Auth is the console APIPassword as a Bearer token;
 // the Lite model is the free one.

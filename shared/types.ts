@@ -230,6 +230,8 @@ export type Platform =
   | 'septor'
   // Waterfall — nemotron 系共享免费档 (https://api.getwaterfall.org/v1)
   | 'waterfall'
+  // Zro (MoonMath.ai) — 每日重置免费 DeepSeek (https://zro.moonmath.ai/v1)
+  | 'zro'
   // User-configured OpenAI-compatible endpoint (llama.cpp, LM Studio, vLLM,
   // Ollama, any base_url). The endpoint URL lives on the api_keys row; see #117.
   | 'custom';
