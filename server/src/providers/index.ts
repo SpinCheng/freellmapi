@@ -591,6 +591,15 @@ register(new OpenAICompatProvider({
   name: '100milionseek',
   baseUrl: 'https://100milionseek.top/v1',
 }));
+// 书生·端砚「墨点计划」(Intern InkStone Token Plan) — 上海人工智能实验室官方平台。
+// 额度是每月平台发放的「墨点」（需绑定手机号，不可购买）：自有 Sage/Agents/Atria/
+// 书生-S2 系 0.004~0.28 墨点/百万 token，转售的 DeepSeek/GLM/Kimi/Qwen 贵 2~3 个
+// 数量级——fetch 用 filter 只收自有模型。
+register(new OpenAICompatProvider({
+  platform: 'inkstone',
+  name: 'Intern InkStone (书生·端砚)',
+  baseUrl: 'https://discovery-api.intern-ai.org.cn/v1',
+}));
 
 // iFlytek Spark (讯飞星火). Auth is the console APIPassword as a Bearer token;
 // the Lite model is the free one.

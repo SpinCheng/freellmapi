@@ -118,6 +118,8 @@ export const PLATFORMS: PlatformCatalogEntry[] = [
   // Gizmo：www 子域 DNS 解析不稳，裸域直连/代理均可达；SPA 站点注册入口在页面内
   { value: 'gizmo', label: 'Gizmo (6 free :free models)', url: 'https://gizmoplatforms.com' },
   { value: '100milionseek', label: '100milionseek (100M DeepSeek tok/day)', url: 'https://100milionseek.top' },
+  // 书生·端砚「墨点计划」：上海 AI 实验室官方；领取入口在登录后的「科研模型」页，需绑定手机号
+  { value: 'inkstone', label: 'Intern InkStone 书生·端砚 (monthly 墨点 grant, phone required)', url: 'https://discovery.intern-ai.org.cn/token-plan/home' },
 ]
 
 // Registry shape of GET /api/keys/providers (server owns the contract).

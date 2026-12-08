@@ -240,6 +240,8 @@ export type Platform =
   | 'gizmo'
   // 100milionseek — 匿名免费 DeepSeek 通道，每日 1 亿 token 上限 (https://100milionseek.top/v1)
   | '100milionseek'
+  // 书生·端砚「墨点计划」— 上海 AI 实验室官方，每月赠墨点 (https://discovery-api.intern-ai.org.cn/v1)
+  | 'inkstone'
   // User-configured OpenAI-compatible endpoint (llama.cpp, LM Studio, vLLM,
   // Ollama, any base_url). The endpoint URL lives on the api_keys row; see #117.
   | 'custom';
