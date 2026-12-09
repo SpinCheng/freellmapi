@@ -1,9 +1,9 @@
 {
-  "version": "2026.12.05T47978",
-  "generatedAt": "2026-12-05T13:19:38.050Z",
+  "version": "2026.12.09T28028",
+  "generatedAt": "2026-12-09T07:47:08.572Z",
   "tier": "monthly",
   "counts": {
-    "models": 638,
+    "models": 644,
     "quirks": 34
   },
   "platforms": [
@@ -14422,25 +14422,6 @@
     },
     {
       "platform": "openrouter",
-      "modelId": "stealth/tinsel-alpha",
-      "displayName": "Tinsel Alpha",
-      "intelligenceRank": 5,
-      "speedRank": 5,
-      "sizeLabel": "Free",
-      "limits": {
-        "rpm": 20,
-        "rpd": 50,
-        "tpm": null,
-        "tpd": null
-      },
-      "monthlyTokenBudget": "~5-10M",
-      "contextWindow": 1048576,
-      "enabled": true,
-      "supportsVision": true,
-      "supportsTools": true
-    },
-    {
-      "platform": "openrouter",
       "modelId": "~recursive/flint-latest:free",
       "displayName": "Flint Latest",
       "intelligenceRank": 5,
@@ -14614,25 +14595,6 @@
       "platform": "opencode",
       "modelId": "subq-savant-1.4-free",
       "displayName": "Subq Savant 1 4 Free",
-      "intelligenceRank": 5,
-      "speedRank": 5,
-      "sizeLabel": "Free",
-      "limits": {
-        "rpm": 20,
-        "rpd": 50,
-        "tpm": null,
-        "tpd": null
-      },
-      "monthlyTokenBudget": "~3-5M",
-      "contextWindow": null,
-      "enabled": true,
-      "supportsVision": false,
-      "supportsTools": true
-    },
-    {
-      "platform": "opencode",
-      "modelId": "tinsel-alpha-free",
-      "displayName": "Tinsel Alpha Free",
       "intelligenceRank": 5,
       "speedRank": 5,
       "sizeLabel": "Free",
@@ -15153,25 +15115,6 @@
     },
     {
       "platform": "kenari",
-      "modelId": "ernie-5-5-flash-preview:free",
-      "displayName": "Ernie 5 5 Flash Preview",
-      "intelligenceRank": 5,
-      "speedRank": 5,
-      "sizeLabel": "Free",
-      "limits": {
-        "rpm": 20,
-        "rpd": 200,
-        "tpm": null,
-        "tpd": null
-      },
-      "monthlyTokenBudget": "",
-      "contextWindow": 1024000,
-      "enabled": true,
-      "supportsVision": false,
-      "supportsTools": true
-    },
-    {
-      "platform": "kenari",
       "modelId": "flint-v1-0:free",
       "displayName": "Flint V1 0",
       "intelligenceRank": 5,
@@ -15498,7 +15441,7 @@
         "tpd": null
       },
       "monthlyTokenBudget": "",
-      "contextWindow": null,
+      "contextWindow": 198000,
       "enabled": true,
       "supportsVision": false,
       "supportsTools": true
@@ -15520,6 +15463,177 @@
       "contextWindow": null,
       "enabled": true,
       "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "openrouter",
+      "modelId": "meta/muse-ember-1.1:free",
+      "displayName": "Muse Ember 1 1",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 50,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~5-10M",
+      "contextWindow": 1048576,
+      "enabled": true,
+      "supportsVision": true,
+      "supportsTools": true
+    },
+    {
+      "platform": "opencode",
+      "modelId": "muse-ember-1.1-free",
+      "displayName": "Muse Ember 1 1 Free",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 50,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~3-5M",
+      "contextWindow": null,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "kenari",
+      "modelId": "beam-1-0-contributor:free",
+      "displayName": "Beam 1 0 Contributor",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 200,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": 1048576,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "inkstone",
+      "modelId": "Agents-A1",
+      "displayName": "Agents-A1",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 200,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": 262144,
+      "enabled": true,
+      "supportsVision": true,
+      "supportsTools": true
+    },
+    {
+      "platform": "inkstone",
+      "modelId": "Atria-Dawn",
+      "displayName": "Atria-Dawn",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 200,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": 524288,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "inkstone",
+      "modelId": "Sage-A1.5",
+      "displayName": "Sage-A1.5",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 200,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": 524288,
+      "enabled": true,
+      "supportsVision": true,
+      "supportsTools": true
+    },
+    {
+      "platform": "inkstone",
+      "modelId": "Sage-A1.5-Taiyi",
+      "displayName": "Sage-A1.5-Taiyi",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 200,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": 524288,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "inkstone",
+      "modelId": "Sage-S2.1-Flash",
+      "displayName": "Sage-S2.1-Flash",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 200,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": 524288,
+      "enabled": true,
+      "supportsVision": true,
+      "supportsTools": true
+    },
+    {
+      "platform": "inkstone",
+      "modelId": "intern-s2",
+      "displayName": "Intern-S2",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 200,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": 262144,
+      "enabled": true,
+      "supportsVision": true,
       "supportsTools": true
     }
   ],

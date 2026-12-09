@@ -1,7 +1,7 @@
-# 自维护目录清单 v2026.12.05T47978
+# 自维护目录清单 v2026.12.09T28028
 
-- 生成时间: 2026-12-05
-- 模型总数: 638（43 平台；启用 636）
+- 生成时间: 2026-12-09
+- 模型总数: 644（44 平台；启用 642）
 - 另有向量 18 / 语音转写 6 / 视频 1 行，见文末
 - ✅ = 冒烟实测可用（基于 work/smoke-report.json 最新一轮） | ~~删除线~~ = 冒烟对账禁用
 
@@ -106,7 +106,7 @@
 | o3-mini | 195K | 🔧 | 启用 |
 | o4-mini | 195K | 👁🔧 | 启用 |
 | qwen3.5-397b-a17b | 256K | 👁🔧 | 启用 |
-| qwen3.6-27b | 128K | 🔧 | 启用 |
+| ✅ qwen3.6-27b | 128K | 🔧 | 启用 |
 | revenant-uncensored | - |  | 启用 |
 | schizogpt | - |  | 启用 |
 | sonar | 124K | 👁 | 启用 |
@@ -128,7 +128,7 @@
 | deepseek/deepseek-v3.2-251201 | 125K | 🔧 | 启用 |
 | deepseek/deepseek-v3.2-exp-thinking | 125K | 🔧 | 启用 |
 | deepseek/deepseek-v4-flash-202605 | 977K | 🔧 | 启用 |
-| ✅ deepseek/deepseek-v4-flash-20260731 | 977K | 🔧 | 启用 |
+| deepseek/deepseek-v4-flash-20260731 | 977K | 🔧 | 启用 |
 | deepseek/deepseek-v4-flash-vision-exp | 977K | 🔧 | 启用 |
 | deepseek/deepseek-v4-pro-0813 | 977K | 🔧 | 启用 |
 | deepseek/deepseek-v4-pro-202606 | 977K | 🔧 | 启用 |
@@ -139,9 +139,9 @@
 | doubao-seed-1.6-flash | 250K | 🔧 | 启用 |
 | doubao-seed-1.6-thinking | 250K | 🔧 | 启用 |
 | doubao-seed-2.0-code | 250K | 🔧 | 启用 |
-| ✅ doubao-seed-2.0-lite | 250K | 🔧 | 启用 |
+| doubao-seed-2.0-lite | 250K | 🔧 | 启用 |
 | doubao-seed-2.0-mini | 250K | 🔧 | 启用 |
-| ✅ doubao-seed-2.0-pro | 250K | 🔧 | 启用 |
+| doubao-seed-2.0-pro | 250K | 🔧 | 启用 |
 | glm-4.5 | 128K | 🔧 | 启用 |
 | kimi-k2 | 125K | 🔧 | 启用 |
 | meituan/longcat-flash-lite | 250K | 🔧 | 启用 |
@@ -150,7 +150,7 @@
 | minimax/minimax-m2.1 | 200K | 🔧 | 启用 |
 | minimax/minimax-m2.5 | 200K | 🔧 | 启用 |
 | minimax/minimax-m2.5-highspeed | 200K | 🔧 | 启用 |
-| ✅ minimax/minimax-m3.1-flash | 977K | 🔧 | 启用 |
+| minimax/minimax-m3.1-flash | 977K | 🔧 | 启用 |
 | minimax/minimax-m4 | 977K | 🔧 | 启用 |
 | moonshotai/kimi-k2-thinking | 250K | 🔧 | 启用 |
 | moonshotai/kimi-k2.5 | 250K | 🔧 | 启用 |
@@ -163,7 +163,7 @@
 | qwen-turbo | 977K | 🔧 | 启用 |
 | qwen-vl-max-2025-01-25 | 125K | 🔧 | 启用 |
 | qwen/qwen3.5-plus | 977K | 🔧 | 启用 |
-| ✅ qwen/qwen3.6-plus | 977K | 🔧 | 启用 |
+| qwen/qwen3.6-plus | 977K | 🔧 | 启用 |
 | qwen/qwen3.7-max | 977K | 🔧 | 启用 |
 | qwen/qwen3.7-plus | 977K | 🔧 | 启用 |
 | qwen/qwen3.8-flash-next | 977K | 🔧 | 启用 |
@@ -204,7 +204,7 @@
 | deepseek-v4-flash-thinking | - |  | 启用 |
 | gemini-2.5-flash | 977K | 👁🔧 | 启用 |
 | gemini-2.5-flash-lite | 977K | 👁🔧 | 启用 |
-| ✅ gemini-3.5-flash-lite | 977K | 👁🔧 | 启用 |
+| gemini-3.5-flash-lite | 977K | 👁🔧 | 启用 |
 | gemma-2-9b-it | 8K | 🔧 | 启用 |
 | gemma-3-12b-it | 31K | 🔧 | 启用 |
 | gemma-3-1b-it | 31K | 🔧 | 启用 |
@@ -275,13 +275,13 @@
 | gemini-3-pro-image | 128K | 🔧 | 启用 |
 | gemini-3-pro-image-preview | 128K | 🔧 | 启用 |
 | gemini-3.1-flash-image-preview | 64K | 🔧 | 启用 |
-| ✅ gemini-3.1-flash-lite | 1M | 👁🔧 | 启用 |
+| gemini-3.1-flash-lite | 1M | 👁🔧 | 启用 |
 | gemini-3.1-flash-lite-preview | 1M | 🔧 | 启用 |
 | gemini-3.1-flash-tts-preview | 8K |  | 启用 |
 | gemini-3.1-pro-preview | 1M | 🔧 | 启用 |
 | gemini-3.1-pro-preview-customtools | 1M | 🔧 | 启用 |
 | gemini-3.5-flash | 1M | 👁🔧 | 启用 |
-| ✅ gemini-3.5-flash-lite | 1M | 👁🔧 | 启用 |
+| gemini-3.5-flash-lite | 1M | 👁🔧 | 启用 |
 | gemini-3.5-transcribe | 96K | 🔧 | 启用 |
 | gemini-3.6-flash | 1M | 👁🔧 | 启用 |
 | gemini-3.7-flash | 1M | 🔧 | 启用 |
@@ -291,7 +291,7 @@
 | gemini-4-hydrogen | 1M | 🔧 | 启用 |
 | gemini-4-neon | 1M | 🔧 | 启用 |
 | gemini-flash-latest | 1M | 🔧 | 启用 |
-| ✅ gemini-flash-lite-latest | 1M | 🔧 | 启用 |
+| gemini-flash-lite-latest | 1M | 🔧 | 启用 |
 | gemini-nano-banana-2.1 | 64K | 🔧 | 启用 |
 | gemini-omni-1.1-flash | 128K | 🔧 | 启用 |
 | gemini-omni-1.2-flash | 128K | 🔧 | 启用 |
@@ -351,14 +351,14 @@
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
 | @cf/ai4bharat/indictrans2-en-indic-1B | - | 🔧 | 启用 |
-| @cf/aisingapore/gemma-sea-lion-v4-27b-it | 128K |  | 启用 |
+| ✅ @cf/aisingapore/gemma-sea-lion-v4-27b-it | 128K |  | 启用 |
 | @cf/black-forest-labs/flux-1-schnell | - |  | 启用 |
 | @cf/cloudflare/clairic | - | 🔧 | 启用 |
 | @cf/cloudflare/clairic-flash | - | 🔧 | 启用 |
 | @cf/cloudflare/clef | - | 🔧 | 启用 |
 | ~~@cf/cloudflare/clef-flash~~ | - | 🔧 | **禁用** |
 | @cf/cloudflare/clef-omni | - | 🔧 | 启用 |
-| @cf/daily-co/phonellm-mini-alpha-2 | - | 🔧 | 启用 |
+| ✅ @cf/daily-co/phonellm-mini-alpha-2 | - | 🔧 | 启用 |
 | @cf/deepgram/aura-1 | - | 🔧 | 启用 |
 | @cf/deepgram/aura-2-en | - | 🔧 | 启用 |
 | @cf/deepgram/aura-2-es | - | 🔧 | 启用 |
@@ -370,13 +370,13 @@
 | @cf/leonardo/lucid-origin | - | 🔧 | 启用 |
 | @cf/leonardo/phoenix-1.0 | - | 🔧 | 启用 |
 | @cf/meta/llama-3.2-11b-vision-instruct | 128K | 👁 | 启用 |
-| @cf/meta/llama-3.3-70b-instruct-fp8-fast | 23K | 🔧 | 启用 |
-| @cf/meta/llama-4-scout-17b-16e-instruct | 128K | 🔧 | 启用 |
-| @cf/meta/llama-guard-3-8b | 128K |  | 启用 |
+| ✅ @cf/meta/llama-3.3-70b-instruct-fp8-fast | 23K | 🔧 | 启用 |
+| ✅ @cf/meta/llama-4-scout-17b-16e-instruct | 128K | 🔧 | 启用 |
+| ✅ @cf/meta/llama-guard-3-8b | 128K |  | 启用 |
 | @cf/meta/m2m100-1.2b | - | 🔧 | 启用 |
 | @cf/microsoft/resnet-50 | - | 🔧 | 启用 |
 | ✅ @cf/mistral/mistral-7b-instruct-v0.2-lora | 32K |  | 启用 |
-| @cf/mistralai/mistral-small-3.1-24b-instruct | 128K | 👁🔧 | 启用 |
+| ✅ @cf/mistralai/mistral-small-3.1-24b-instruct | 128K | 👁🔧 | 启用 |
 | @cf/moondream/moondream3.1-9B-A2B | 32K | 👁 | 启用 |
 | @cf/openai/gpt-oss-120b | 128K | 🔧 | 启用 |
 | @cf/openai/gpt-oss-20b | 128K | 🔧 | 启用 |
@@ -447,23 +447,23 @@
 
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
-| gemma-4-26b-a4b | 256K | 🔧 | 启用 |
+| ✅ gemma-4-26b-a4b | 256K | 🔧 | 启用 |
 | ✅ gpt-oss-120b | 128K | 🔧 | 启用 |
 | ✅ gpt-oss-20b | 128K | 🔧 | 启用 |
-| Meta-Llama-3_3-70B-Instruct | 128K | 🔧 | 启用 |
-| ✅ Mistral-Small-3.2-24B-Instruct-2506 | 128K | 🔧 | 启用 |
+| ✅ Meta-Llama-3_3-70B-Instruct | 128K | 🔧 | 启用 |
+| Mistral-Small-3.2-24B-Instruct-2506 | 128K | 🔧 | 启用 |
 | nemotron3-nano-30b | 256K | 🔧 | 启用 |
-| nemotron3-omni-30b | 128K | 🔧 | 启用 |
-| Olala-v1.0-mini-7A1B | 32K | 🔧 | 启用 |
-| Olala-v1.0-summarise | 32K | 🔧 | 启用 |
+| ✅ nemotron3-omni-30b | 128K | 🔧 | 启用 |
+| ✅ Olala-v1.0-mini-7A1B | 32K | 🔧 | 启用 |
+| ✅ Olala-v1.0-summarise | 32K | 🔧 | 启用 |
 | Olala-v1.0-translate | 8K | 🔧 | 启用 |
-| Qwen2.5-VL-72B-Instruct | 32K | 👁 | 启用 |
-| qwen3-vl-30b-a3b | 32K | 🔧 | 启用 |
+| ✅ Qwen2.5-VL-72B-Instruct | 32K | 👁 | 启用 |
+| ✅ qwen3-vl-30b-a3b | 32K | 🔧 | 启用 |
 | Qwen3.5-397B-A17B | 256K | 🔧 | 启用 |
-| Qwen3.5-9B | 256K | 🔧 | 启用 |
-| Qwen3.6-27B | 128K | 🔧 | 启用 |
-| Qwen3Guard-Gen-0.6B | 32K |  | 启用 |
-| Qwen3Guard-Gen-8B | 32K |  | 启用 |
+| ✅ Qwen3.5-9B | 256K | 🔧 | 启用 |
+| ✅ Qwen3.6-27B | 128K | 🔧 | 启用 |
+| ✅ Qwen3Guard-Gen-0.6B | 32K |  | 启用 |
+| ✅ Qwen3Guard-Gen-8B | 32K |  | 启用 |
 | solaria-3 | - | 🔧 | 启用 |
 
 ## aihorde（17）
@@ -478,14 +478,14 @@
 | koboldcpp/gemma-4-31B-it-heretic | 4K |  | 启用 |
 | koboldcpp/Gemma-4-E4B-it-Ultra-Uncensored-Heretic | 4K |  | 启用 |
 | koboldcpp/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive | 4K |  | 启用 |
-| koboldcpp/L3-8B-Stheno-v3.2 | 4K |  | 启用 |
+| ✅ koboldcpp/L3-8B-Stheno-v3.2 | 4K |  | 启用 |
 | koboldcpp/L3-8B-Stheno-v3.2-IQ3_S-imat | 4K |  | 启用 |
 | koboldcpp/L3-Super-Nova-RP-8B | 4K |  | 启用 |
 | koboldcpp/Llama-3.2-3B | 4K |  | 启用 |
 | koboldcpp/mini-magnum-12b-v1.1 | 4K |  | 启用 |
 | koboldcpp/mradermacher/Cerebras-GPT-111M-instruction-GGUF | 4K |  | 启用 |
 | koboldcpp/mradermacher/pythia-70m-deduped.f16.gguf | 4K |  | 启用 |
-| koboldcpp/Qwen_Qwen3-0.6B-IQ4_XS | 4K |  | 启用 |
+| ✅ koboldcpp/Qwen_Qwen3-0.6B-IQ4_XS | 4K |  | 启用 |
 | koboldcpp/Qwen/Qwen3.5-0.8B | 4K |  | 启用 |
 
 ## huggingface（16）
@@ -513,21 +513,21 @@
 
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
-| ~recursive/flint-latest:free | 256K | 🔧 | 启用 |
+| ✅ ~recursive/flint-latest:free | 256K | 🔧 | 启用 |
 | baidu/ernie-5.5-flash-preview:free | 1000K | 🔧 | 启用 |
 | google/gemma-4-26b-a4b-it:free | 256K |  | 启用 |
-| ✅ google/gemma-4-31b-it:free | 256K |  | 启用 |
+| google/gemma-4-31b-it:free | 256K |  | 启用 |
 | inclusionai/ling-3.0-flash-vl:free | 256K | 👁🔧 | 启用 |
-| liquid/lfm-3-1.7b:free | 256K | 🔧 | 启用 |
-| nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | 256K |  | 启用 |
+| ✅ liquid/lfm-3-1.7b:free | 256K | 🔧 | 启用 |
+| meta/muse-ember-1.1:free | 1M | 👁🔧 | 启用 |
+| ✅ nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | 256K |  | 启用 |
 | nvidia/nemotron-3-super-120b-a12b:free | 977K | 🔧 | 启用 |
 | nvidia/nemotron-3-ultra-550b-a55b:free | 977K | 🔧 | 启用 |
-| nvidia/nemotron-3.5-lightning:free | 977K | 🔧 | 启用 |
-| nvidia/nemotron-3.5-super-vl:free | 977K | 👁🔧 | 启用 |
+| ✅ nvidia/nemotron-3.5-lightning:free | 977K | 🔧 | 启用 |
+| ✅ nvidia/nemotron-3.5-super-vl:free | 977K | 👁🔧 | 启用 |
 | particle-ai/particle-1:free | 1M | 👁🔧 | 启用 |
-| recursive/flint-v1.1:free | 256K | 🔧 | 启用 |
+| ✅ recursive/flint-v1.1:free | 256K | 🔧 | 启用 |
 | scaledown/toolcall:free | 977K | 🔧 | 启用 |
-| stealth/tinsel-alpha | 1M | 👁🔧 | 启用 |
 | thinkingmachines/inkling-small:free | 1M | 👁🔧 | 启用 |
 
 ## dreamprompting（14）
@@ -560,11 +560,11 @@
 | iceman-free | - | 🔧 | 启用 |
 | jev-1.13-free | - | 🔧 | 启用 |
 | mimo-v2.6-flash-free | - | 🔧 | 启用 |
+| muse-ember-1.1-free | - | 🔧 | 启用 |
 | nemotron-3.5-lightning-free | - | 🔧 | 启用 |
 | nemotron-3.5-super-vl-free | - | 🔧 | 启用 |
 | seaglass-alpha-free | - | 🔧 | 启用 |
 | subq-savant-1.4-free | - | 🔧 | 启用 |
-| tinsel-alpha-free | - | 🔧 | 启用 |
 
 ## cohere（12）
 
@@ -587,7 +587,7 @@
 
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
-| ✅ allam-2-7b | 4K |  | 启用 |
+| allam-2-7b | 4K |  | 启用 |
 | canopylabs/orpheus-arabic-saudi | 4K | 🔧 | 启用 |
 | canopylabs/orpheus-v1-english | 4K | 🔧 | 启用 |
 | meta-llama/llama-prompt-guard-2-22m | 1K |  | 启用 |
@@ -650,11 +650,11 @@
 
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
-| ernie-5-5-flash-preview:free | 1000K | 🔧 | 启用 |
+| ✅ beam-1-0-contributor:free | 1M | 🔧 | 启用 |
 | flint-v1-0:free | 256K | 🔧 | 启用 |
-| glm-4-6v-flash:free | 125K | 🔧 | 启用 |
+| ✅ glm-4-6v-flash:free | 125K | 🔧 | 启用 |
 | glm-4-7-flash:free | 195K | 🔧 | 启用 |
-| laguna-xs-2-1:free | 256K | 🔧 | 启用 |
+| ✅ laguna-xs-2-1:free | 256K | 🔧 | 启用 |
 | lfm-3-1-7b:free | 256K | 🔧 | 启用 |
 | nemotron-3-5-lightning:free | 977K | 🔧 | 启用 |
 | nemotron-3-5-super-vl:free | 977K | 🔧 | 启用 |
@@ -679,7 +679,7 @@
 |---|---|---|---|
 | ✅ gpt-oss-120b | 128K | 🔧 | 启用 |
 | llama-4-maverick | 128K | 🔧 | 启用 |
-| llama-4-scout | 128K | 🔧 | 启用 |
+| ✅ llama-4-scout | 128K | 🔧 | 启用 |
 | qwen3-14b | 128K | 🔧 | 启用 |
 | qwen3-32b | 128K | 🔧 | 启用 |
 | qwen3-8b | 128K | 🔧 | 启用 |
@@ -703,9 +703,20 @@
 | kilo-auto/free | 250K | 🔧 | 启用 |
 | nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | 250K | 👁 | 启用 |
 | nvidia/nemotron-3-super-120b-a12b:free | 256K | 🔧 | 启用 |
-| ✅ nvidia/nemotron-3-ultra-550b-a55b:free | 977K | 🔧 | 启用 |
+| nvidia/nemotron-3-ultra-550b-a55b:free | 977K | 🔧 | 启用 |
 | openrouter/free | 195K | 👁🔧 | 启用 |
 | stepfun/step-3.7-flash:free | 256K |  | 启用 |
+
+## inkstone（6）
+
+| 模型 | 上下文 | 能力 | 状态 |
+|---|---|---|---|
+| ✅ Agents-A1 | 256K | 👁🔧 | 启用 |
+| ✅ Atria-Dawn | 512K | 🔧 | 启用 |
+| ✅ intern-s2 | 256K | 👁🔧 | 启用 |
+| ✅ Sage-A1.5 | 512K | 👁🔧 | 启用 |
+| ✅ Sage-A1.5-Taiyi | 512K | 🔧 | 启用 |
+| ✅ Sage-S2.1-Flash | 512K | 👁🔧 | 启用 |
 
 ## llm7（5）
 
@@ -761,7 +772,7 @@
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
 | deepseek-flash | 1M | 🔧 | 启用 |
-| sensenova-6.8-flash | 1M | 🔧 | 启用 |
+| ✅ sensenova-6.8-flash | 1M | 🔧 | 启用 |
 | ✅ sensenova-6.8-flash-lite | 256K | 🔧 | 启用 |
 | sensenova-u1.6-lite | - | 🔧 | 启用 |
 
@@ -778,7 +789,7 @@
 
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
-| ✅ glm-4.5-flash | 128K | 🔧 | 启用 |
+| glm-4.5-flash | 128K | 🔧 | 启用 |
 | glm-4.6v-flash | 128K | 👁🔧 | 启用 |
 | glm-4.7-flash | 128K | 🔧 | 启用 |
 
@@ -811,7 +822,7 @@
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
 | cogview-3-flash | - |  | 启用 |
-| glm-4.1v-thinking-flash | - | 🔧 | 启用 |
+| ✅ glm-4.1v-thinking-flash | - | 🔧 | 启用 |
 | glm-4.6v-flash | - |  | 启用 |
 
 ## agnes（2）
@@ -839,7 +850,7 @@
 
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
-| deepseek-v4.1-flash-free | - | 🔧 | 启用 |
+| deepseek-v4.1-flash-free | 193K | 🔧 | 启用 |
 | jev-1.13-free | - | 🔧 | 启用 |
 
 ## cerebras（1）
@@ -852,13 +863,13 @@
 
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
-| moondream3-preview | - | 👁 | 启用 |
+| ✅ moondream3-preview | - | 👁 | 启用 |
 
 ## zro（1）
 
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
-| deepseek-v4-flash-0731 | - | 🔧 | 启用 |
+| ✅ deepseek-v4-flash-0731 | - | 🔧 | 启用 |
 
 ## 向量 / 转写模型
 
