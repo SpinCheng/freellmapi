@@ -47,7 +47,11 @@ async function testOne(id) {
       body: JSON.stringify({
         model: id,
         messages: [{ role: 'user', content: 'hi' }],
-        max_tokens: 8,
+        // 思考型模型（Gemini 3.x / DeepSeek-R 系 / intern-s2…）的思考也占 max_tokens
+        // 预算：给 8 时思考直接烧完、正文为空，网关报 "empty completion"→502 假阳性
+        // （12-09 实测 Gemini 3.5/3.6-flash 8 失败、512 全通）。512 只影响单次请求上限，
+        // 实际用量仍按需计费。
+        max_tokens: 512,
         stream: false,
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
