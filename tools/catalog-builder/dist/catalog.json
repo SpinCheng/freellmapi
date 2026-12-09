@@ -1,9 +1,9 @@
 {
-  "version": "2026.12.09T28028",
-  "generatedAt": "2026-12-09T07:47:08.572Z",
+  "version": "2026.12.09T32021",
+  "generatedAt": "2026-12-09T08:53:41.878Z",
   "tier": "monthly",
   "counts": {
-    "models": 644,
+    "models": 645,
     "quirks": 34
   },
   "platforms": [
@@ -15635,6 +15635,25 @@
       "enabled": true,
       "supportsVision": true,
       "supportsTools": true
+    },
+    {
+      "platform": "inkstone",
+      "modelId": "deepseek-v4.1-flash-1017",
+      "displayName": "DeepSeek-V4.1-Flash-1017",
+      "contextWindow": 1048576,
+      "supportsVision": true,
+      "supportsTools": true,
+      "enabled": true,
+      "sizeLabel": "Free",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "limits": {
+        "rpm": 20,
+        "rpd": 200,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": ""
     }
   ],
   "quirks": [

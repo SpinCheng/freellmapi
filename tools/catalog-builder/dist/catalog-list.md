@@ -1,7 +1,7 @@
-# 自维护目录清单 v2026.12.09T28028
+# 自维护目录清单 v2026.12.09T32021
 
 - 生成时间: 2026-12-09
-- 模型总数: 644（44 平台；启用 642）
+- 模型总数: 645（44 平台；启用 643）
 - 另有向量 18 / 语音转写 6 / 视频 1 行，见文末
 - ✅ = 冒烟实测可用（基于 work/smoke-report.json 最新一轮） | ~~删除线~~ = 冒烟对账禁用
 
@@ -288,7 +288,7 @@
 | gemini-3.8-flash | 1M | 🔧 | 启用 |
 | gemini-4-argon | 1M | 🔧 | 启用 |
 | gemini-4-carbon | 1M | 🔧 | 启用 |
-| ✅ gemini-4-hydrogen | 1M | 🔧 | 启用 |
+| gemini-4-hydrogen | 1M | 🔧 | 启用 |
 | gemini-4-neon | 1M | 🔧 | 启用 |
 | gemini-flash-latest | 1M | 🔧 | 启用 |
 | ✅ gemini-flash-lite-latest | 1M | 🔧 | 启用 |
@@ -378,8 +378,8 @@
 | ✅ @cf/mistral/mistral-7b-instruct-v0.2-lora | 32K |  | 启用 |
 | ✅ @cf/mistralai/mistral-small-3.1-24b-instruct | 128K | 👁🔧 | 启用 |
 | @cf/moondream/moondream3.1-9B-A2B | 32K | 👁 | 启用 |
-| ✅ @cf/openai/gpt-oss-120b | 128K | 🔧 | 启用 |
-| ✅ @cf/openai/gpt-oss-20b | 128K | 🔧 | 启用 |
+| @cf/openai/gpt-oss-120b | 128K | 🔧 | 启用 |
+| @cf/openai/gpt-oss-20b | 128K | 🔧 | 启用 |
 | @cf/pipecat-ai/smart-turn-v2 | - | 🔧 | 启用 |
 | ✅ @cf/qwen/qwen2.5-coder-32b-instruct | 32K | 🔧 | 启用 |
 | @cf/swiss-ai/apertus-v1.5-8b | - | 🔧 | 启用 |
@@ -447,7 +447,7 @@
 
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
-| ✅ gemma-4-26b-a4b | 256K | 🔧 | 启用 |
+| gemma-4-26b-a4b | 256K | 🔧 | 启用 |
 | ✅ gpt-oss-120b | 128K | 🔧 | 启用 |
 | ✅ gpt-oss-20b | 128K | 🔧 | 启用 |
 | Meta-Llama-3_3-70B-Instruct | 128K | 🔧 | 启用 |
@@ -457,7 +457,7 @@
 | Olala-v1.0-mini-7A1B | 32K | 🔧 | 启用 |
 | Olala-v1.0-summarise | 32K | 🔧 | 启用 |
 | Olala-v1.0-translate | 8K | 🔧 | 启用 |
-| ✅ Qwen2.5-VL-72B-Instruct | 32K | 👁 | 启用 |
+| Qwen2.5-VL-72B-Instruct | 32K | 👁 | 启用 |
 | qwen3-vl-30b-a3b | 32K | 🔧 | 启用 |
 | Qwen3.5-397B-A17B | 256K | 🔧 | 启用 |
 | Qwen3.5-9B | 256K | 🔧 | 启用 |
@@ -515,8 +515,8 @@
 |---|---|---|---|
 | ✅ ~recursive/flint-latest:free | 256K | 🔧 | 启用 |
 | baidu/ernie-5.5-flash-preview:free | 1000K | 🔧 | 启用 |
-| ✅ google/gemma-4-26b-a4b-it:free | 256K |  | 启用 |
-| google/gemma-4-31b-it:free | 256K |  | 启用 |
+| google/gemma-4-26b-a4b-it:free | 256K |  | 启用 |
+| ✅ google/gemma-4-31b-it:free | 256K |  | 启用 |
 | inclusionai/ling-3.0-flash-vl:free | 256K | 👁🔧 | 启用 |
 | ✅ liquid/lfm-3-1.7b:free | 256K | 🔧 | 启用 |
 | ✅ meta/muse-ember-1.1:free | 1M | 👁🔧 | 启用 |
@@ -587,15 +587,15 @@
 
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
-| allam-2-7b | 4K |  | 启用 |
+| ✅ allam-2-7b | 4K |  | 启用 |
 | canopylabs/orpheus-arabic-saudi | 4K | 🔧 | 启用 |
 | canopylabs/orpheus-v1-english | 4K | 🔧 | 启用 |
 | meta-llama/llama-prompt-guard-2-22m | 1K |  | 启用 |
 | meta-llama/llama-prompt-guard-2-86m | 1K |  | 启用 |
-| openai/gpt-oss-120b | 128K | 🔧 | 启用 |
-| openai/gpt-oss-20b | 128K | 🔧 | 启用 |
-| openai/gpt-oss-safeguard-20b | 128K | 🔧 | 启用 |
-| qwen/qwen3.8-27b | 128K | 🔧 | 启用 |
+| ✅ openai/gpt-oss-120b | 128K | 🔧 | 启用 |
+| ✅ openai/gpt-oss-20b | 128K | 🔧 | 启用 |
+| ✅ openai/gpt-oss-safeguard-20b | 128K | 🔧 | 启用 |
+| ✅ qwen/qwen3.8-27b | 128K | 🔧 | 启用 |
 | whisper-large-v3 | 0K |  | 启用 |
 | whisper-large-v3-turbo | 0K |  | 启用 |
 
@@ -652,8 +652,8 @@
 |---|---|---|---|
 | ✅ beam-1-0-contributor:free | 1M | 🔧 | 启用 |
 | flint-v1-0:free | 256K | 🔧 | 启用 |
-| ✅ glm-4-6v-flash:free | 125K | 🔧 | 启用 |
-| glm-4-7-flash:free | 195K | 🔧 | 启用 |
+| glm-4-6v-flash:free | 125K | 🔧 | 启用 |
+| ✅ glm-4-7-flash:free | 195K | 🔧 | 启用 |
 | ✅ laguna-xs-2-1:free | 256K | 🔧 | 启用 |
 | lfm-3-1-7b:free | 256K | 🔧 | 启用 |
 | nemotron-3-5-lightning:free | 977K | 🔧 | 启用 |
@@ -685,6 +685,18 @@
 | qwen3-8b | 128K | 🔧 | 启用 |
 | zai-glm-4.7 | 198K | 🔧 | 启用 |
 
+## inkstone（7）
+
+| 模型 | 上下文 | 能力 | 状态 |
+|---|---|---|---|
+| ✅ Agents-A1 | 256K | 👁🔧 | 启用 |
+| ✅ Atria-Dawn | 512K | 🔧 | 启用 |
+| ✅ deepseek-v4.1-flash-1017 | 1M | 👁🔧 | 启用 |
+| ✅ intern-s2 | 256K | 👁🔧 | 启用 |
+| ✅ Sage-A1.5 | 512K | 👁🔧 | 启用 |
+| ✅ Sage-A1.5-Taiyi | 512K | 🔧 | 启用 |
+| ✅ Sage-S2.1-Flash | 512K | 👁🔧 | 启用 |
+
 ## ollama（6）
 
 | 模型 | 上下文 | 能力 | 状态 |
@@ -701,22 +713,11 @@
 | 模型 | 上下文 | 能力 | 状态 |
 |---|---|---|---|
 | ✅ kilo-auto/free | 250K | 🔧 | 启用 |
-| ✅ nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | 250K | 👁 | 启用 |
+| nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | 250K | 👁 | 启用 |
 | nvidia/nemotron-3-super-120b-a12b:free | 256K | 🔧 | 启用 |
 | ✅ nvidia/nemotron-3-ultra-550b-a55b:free | 977K | 🔧 | 启用 |
 | ✅ openrouter/free | 195K | 👁🔧 | 启用 |
 | stepfun/step-3.7-flash:free | 256K |  | 启用 |
-
-## inkstone（6）
-
-| 模型 | 上下文 | 能力 | 状态 |
-|---|---|---|---|
-| ✅ Agents-A1 | 256K | 👁🔧 | 启用 |
-| ✅ Atria-Dawn | 512K | 🔧 | 启用 |
-| ✅ intern-s2 | 256K | 👁🔧 | 启用 |
-| ✅ Sage-A1.5 | 512K | 👁🔧 | 启用 |
-| ✅ Sage-A1.5-Taiyi | 512K | 🔧 | 启用 |
-| ✅ Sage-S2.1-Flash | 512K | 👁🔧 | 启用 |
 
 ## llm7（5）
 

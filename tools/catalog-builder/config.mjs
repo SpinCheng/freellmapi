@@ -76,9 +76,11 @@ export const PROVIDERS = {
   // 100milionseek：/models 实测 2 个免费模型（deepseek-v4.1-flash-free 198K + jev-1.13-free），filter 防未来付费行混入
   '100milionseek': { base: 'https://100milionseek.top/v1', style: 'openai', autoAdd: true, filter: (id) => /[:\-]free$/.test(id) },
   // 书生·端砚「墨点计划」：官方目录 11 行 = 自有 Sage/Agents/Atria/书生-S2（极廉价，
-  // 0.004~0.28 墨点/百万 token）+ 转售 DeepSeek/GLM/Kimi/Qwen（贵 2~3 个数量级，
-  // 会烧掉每月赠送的墨点）。filter 只收自有模型；intern-decision-4b 仅 systemone 协议，不收。
-  inkstone:       { base: 'https://discovery-api.intern-ai.org.cn/v1', style: 'openai', autoAdd: true, filter: (id) => /^(sage-|agents-|atria-|intern-)/i.test(id) && !/decision/i.test(id) },
+  // 0.004~0.28 墨点/百万 token）+ 转售 DeepSeek/GLM/Kimi/Qwen（贵 2~3 个数量级）。
+  // DeepSeek 12-09 用户点名收录（deepseek-v4.1-flash-1017，1000/4000 墨点，转售行里
+  // 最便宜的）；GLM/Kimi/Qwen 仍排除（1000~68000 墨点，会烧掉每月赠送的墨点）；
+  // intern-decision-4b 仅 systemone 协议，不收。
+  inkstone:       { base: 'https://discovery-api.intern-ai.org.cn/v1', style: 'openai', autoAdd: true, filter: (id) => /^(sage-|agents-|atria-|intern-|deepseek-)/i.test(id) && !/decision/i.test(id) },
 };
 
 export const OPENROUTER_PUBLIC_URL = 'https://openrouter.ai/api/v1/models';

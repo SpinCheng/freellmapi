@@ -13,6 +13,11 @@ const KEYLESS_OK = new Set(['kilo', 'ovh', 'aihorde']);
 const EXCLUDE_PLATFORMS = new Set(['huggingface', 'cerebras', 'navy', 'cohere']);
 // 模型级排除：目录行还在但实测/已知不可用的（antigravity 系稳定 400）
 const EXCLUDE_MODELS = /^antigravity/;
+// inkstone 自有模型以外的行按「墨点」计费（12-09 起收的 deepseek-v4.1-flash-1017
+// 是 1000/4000 墨点每百万 token，比自有 Sage 系贵 2~3 个数量级）——进 auto:1m 会被
+// 自动路由选中、静默烧掉每月赠送的墨点，故链只收端砚自有模型，转售行走
+// platform: 前缀显式调用。放开 = 删掉 candidates 过滤里的 inkstone 条件。
+const INKSTONE_FIRST_PARTY = /^(sage-|agents-|atria-|intern-)/i;
 
 const chain = db.prepare("SELECT id FROM profiles WHERE LOWER(name)='1m'").get();
 if (!chain) throw new Error("链 '1m' 不存在（先在仪表盘 Fallback 页创建）");
@@ -24,7 +29,8 @@ const candidates = db.prepare(`
 `).all().filter(r =>
   (keyed.has(r.platform) || KEYLESS_OK.has(r.platform))
   && !EXCLUDE_PLATFORMS.has(r.platform)
-  && !EXCLUDE_MODELS.test(r.model_id));
+  && !EXCLUDE_MODELS.test(r.model_id)
+  && !(r.platform === 'inkstone' && !INKSTONE_FIRST_PARTY.test(r.model_id)));
 
 const existing = new Set(
   db.prepare('SELECT model_db_id FROM profile_models WHERE profile_id=?').all(chain.id).map(r => r.model_db_id));
