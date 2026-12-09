@@ -41,21 +41,30 @@ async function testOne(id) {
   };
   const started = Date.now();
   try {
-    const resp = await fetch(`${GW}/v1/chat/completions`, {
+    const payload = JSON.stringify({
+      model: id,
+      messages: [{ role: 'user', content: 'hi' }],
+      // 思考型模型（Gemini 3.x / DeepSeek-R 系 / intern-s2…）的思考也占 max_tokens
+      // 预算：给 8 时思考直接烧完、正文为空，网关报 "empty completion"→502 假阳性
+      // （12-09 实测 Gemini 3.5/3.6-flash 8 失败、512 全通）。512 只影响单次请求上限，
+      // 实际用量仍按需计费。
+      max_tokens: 512,
+      stream: false,
+    });
+    const post = () => fetch(`${GW}/v1/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: id,
-        messages: [{ role: 'user', content: 'hi' }],
-        // 思考型模型（Gemini 3.x / DeepSeek-R 系 / intern-s2…）的思考也占 max_tokens
-        // 预算：给 8 时思考直接烧完、正文为空，网关报 "empty completion"→502 假阳性
-        // （12-09 实测 Gemini 3.5/3.6-flash 8 失败、512 全通）。512 只影响单次请求上限，
-        // 实际用量仍按需计费。
-        max_tokens: 512,
-        stream: false,
-      }),
+      body: payload,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
+    let resp = await post();
+    // 上游瞬时 5xx（思考模型偶发空正文等抖动）隔 3 秒重试一次：12-09 实测
+    // gemini-4-hydrogen 约半数调用被上游抖动打死，单次采样会把"可用但不稳"
+    // 误判成不可用。确定性拒绝（404/鉴权/配额）不重试，两轮判定逻辑不受影响。
+    if (resp.status === 502 || resp.status === 503) {
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      resp = await post();
+    }
     r.latencyMs = Date.now() - started;
     r.routedVia = resp.headers.get('x-routed-via');
     if (resp.ok) {
