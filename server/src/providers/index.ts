@@ -601,6 +601,17 @@ register(new OpenAICompatProvider({
   baseUrl: 'https://discovery-api.intern-ai.org.cn/v1',
 }));
 
+// FreeModel (freemodel.in) — BYOK 聚合站（Telegram 一次性验证、无卡）：免费档
+// 5 模型（GPT-6.2 Astra / Grok 4.7 / Claude Haiku 5.5 / GLM-5.3 Flash /
+// DeepSeek V4.1 Flash-1017）共享每月 1M token 配额（仪表盘每 30 天手动领取、
+// 不累积），其余 12+ 行为付费路由（kimi-k3 零余额实测明确报 paid）——fetch 用
+// filter 锁死免费 5 件套，autoAdd 严禁放开；30 RPM / 400K TPM / 3 并发。
+register(new OpenAICompatProvider({
+  platform: 'freemodel',
+  name: 'FreeModel',
+  baseUrl: 'https://freemodel.in/v1',
+}));
+
 // iFlytek Spark (讯飞星火). Auth is the console APIPassword as a Bearer token;
 // the Lite model is the free one.
 register(new OpenAICompatProvider({

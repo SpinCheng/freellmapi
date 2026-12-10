@@ -81,6 +81,11 @@ export const PROVIDERS = {
   // 最便宜的）；GLM/Kimi/Qwen 仍排除（1000~68000 墨点，会烧掉每月赠送的墨点）；
   // intern-decision-4b 仅 systemone 协议，不收。
   inkstone:       { base: 'https://discovery-api.intern-ai.org.cn/v1', style: 'openai', autoAdd: true, filter: (id) => /^(sage-|agents-|atria-|intern-|deepseek-)/i.test(id) && !/decision/i.test(id) },
+  // FreeModel：BYOK 聚合站（Telegram 一次性验证、无卡），免费档 5 模型共享每月
+  // 1M token 配额（仪表盘每 30 天手动领取、不累积，GPT-6.2 Astra 按 1.5× 计），
+  // 其余 12+ 行付费（kimi-k3 实测明确报 paid）——filter 锁死免费 5 件套，
+  // autoAdd 严禁放开；30 RPM/400K TPM/3 并发；免费档输入会被存用于训练。
+  freemodel:      { base: 'https://freemodel.in/v1', style: 'openai', autoAdd: true, filter: (id) => ['gpt-6.2-astra', 'grok-4.7', 'claude-haiku-5.5', 'glm-5.3-flash', 'deepseek-v4.1-flash-1017'].includes(id) },
 };
 
 export const OPENROUTER_PUBLIC_URL = 'https://openrouter.ai/api/v1/models';

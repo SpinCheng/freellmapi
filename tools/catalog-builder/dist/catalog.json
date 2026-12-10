@@ -1,9 +1,9 @@
 {
-  "version": "2026.12.09T32021",
-  "generatedAt": "2026-12-09T08:53:41.878Z",
+  "version": "2026.12.10T39275",
+  "generatedAt": "2026-12-10T02:54:35.382Z",
   "tier": "monthly",
   "counts": {
-    "models": 645,
+    "models": 649,
     "quirks": 34
   },
   "platforms": [
@@ -7166,7 +7166,7 @@
       },
       "monthlyTokenBudget": "~5-10M",
       "contextWindow": 1048576,
-      "enabled": true,
+      "enabled": false,
       "supportsVision": true,
       "supportsTools": true
     },
@@ -8344,7 +8344,7 @@
       },
       "monthlyTokenBudget": "~10M",
       "contextWindow": 1048576,
-      "enabled": true,
+      "enabled": false,
       "supportsVision": false,
       "supportsTools": true
     },
@@ -8363,7 +8363,7 @@
       },
       "monthlyTokenBudget": "~3-5M",
       "contextWindow": null,
-      "enabled": true,
+      "enabled": false,
       "supportsVision": false,
       "supportsTools": true
     },
@@ -8458,7 +8458,7 @@
       },
       "monthlyTokenBudget": "~3-5M",
       "contextWindow": null,
-      "enabled": false,
+      "enabled": true,
       "supportsVision": false,
       "supportsTools": true
     },
@@ -8534,7 +8534,7 @@
       },
       "monthlyTokenBudget": "~10M",
       "contextWindow": 1048576,
-      "enabled": true,
+      "enabled": false,
       "supportsVision": false,
       "supportsTools": true
     },
@@ -8654,25 +8654,6 @@
     },
     {
       "platform": "opencode",
-      "modelId": "flint-40b-free",
-      "displayName": "Flint 40B Free",
-      "intelligenceRank": 5,
-      "speedRank": 5,
-      "sizeLabel": "Free",
-      "limits": {
-        "rpm": 20,
-        "rpd": 50,
-        "tpm": null,
-        "tpd": null
-      },
-      "monthlyTokenBudget": "~3-5M",
-      "contextWindow": null,
-      "enabled": true,
-      "supportsVision": false,
-      "supportsTools": true
-    },
-    {
-      "platform": "opencode",
       "modelId": "nemotron-3.5-super-vl-free",
       "displayName": "Nemotron 3 5 Super VL Free",
       "intelligenceRank": 5,
@@ -8743,7 +8724,7 @@
       },
       "monthlyTokenBudget": "~3-5M",
       "contextWindow": null,
-      "enabled": true,
+      "enabled": false,
       "supportsVision": false,
       "supportsTools": true
     },
@@ -8762,7 +8743,7 @@
       },
       "monthlyTokenBudget": "~3-5M",
       "contextWindow": null,
-      "enabled": true,
+      "enabled": false,
       "supportsVision": false,
       "supportsTools": true
     },
@@ -8819,7 +8800,7 @@
       },
       "monthlyTokenBudget": "~3-5M",
       "contextWindow": null,
-      "enabled": false,
+      "enabled": true,
       "supportsVision": false,
       "supportsTools": true
     },
@@ -14473,7 +14454,7 @@
       },
       "monthlyTokenBudget": "~5-10M",
       "contextWindow": 1000000,
-      "enabled": true,
+      "enabled": false,
       "supportsVision": false,
       "supportsTools": true
     },
@@ -14796,7 +14777,7 @@
       },
       "monthlyTokenBudget": "~3-5M",
       "contextWindow": null,
-      "enabled": true,
+      "enabled": false,
       "supportsVision": false,
       "supportsTools": true
     },
@@ -15112,25 +15093,6 @@
           "body": "10 free-model calls per day shared across NovAI free models, 5 RPM; resets at 00:00 UTC+8. Chat and streaming tested 2026-11-02. Vision and tools are not enabled until tested. https://www.aiapi-pro.com/free/index.html"
         }
       ]
-    },
-    {
-      "platform": "kenari",
-      "modelId": "flint-v1-0:free",
-      "displayName": "Flint V1 0",
-      "intelligenceRank": 5,
-      "speedRank": 5,
-      "sizeLabel": "Free",
-      "limits": {
-        "rpm": 20,
-        "rpd": 200,
-        "tpm": null,
-        "tpd": null
-      },
-      "monthlyTokenBudget": "",
-      "contextWindow": 262144,
-      "enabled": true,
-      "supportsVision": false,
-      "supportsTools": true
     },
     {
       "platform": "kenari",
@@ -15461,7 +15423,7 @@
       },
       "monthlyTokenBudget": "",
       "contextWindow": null,
-      "enabled": true,
+      "enabled": false,
       "supportsVision": false,
       "supportsTools": true
     },
@@ -15654,6 +15616,120 @@
         "tpd": null
       },
       "monthlyTokenBudget": ""
+    },
+    {
+      "platform": "google",
+      "modelId": "gemini-nano-banana-3",
+      "displayName": "Gemini Nano Banana 3",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 10,
+        "rpd": 200,
+        "tpm": 250000,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~10M",
+      "contextWindow": 131072,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "opencode",
+      "modelId": "flint-v1.1-free",
+      "displayName": "Flint V1 1 Free",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 50,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~3-5M",
+      "contextWindow": null,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "kenari",
+      "modelId": "muse-ember-1-1:free",
+      "displayName": "Muse Ember 1 1",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 20,
+        "rpd": 200,
+        "tpm": null,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "",
+      "contextWindow": 1048576,
+      "enabled": true,
+      "supportsVision": false,
+      "supportsTools": true
+    },
+    {
+      "platform": "freemodel",
+      "modelId": "claude-haiku-5.5",
+      "displayName": "Claude Haiku 5 5",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 30,
+        "rpd": null,
+        "tpm": 400000,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~1M",
+      "contextWindow": 1000000,
+      "enabled": true,
+      "supportsVision": true,
+      "supportsTools": true
+    },
+    {
+      "platform": "freemodel",
+      "modelId": "gpt-6.2-astra",
+      "displayName": "GPT 6 2 Astra",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 30,
+        "rpd": null,
+        "tpm": 400000,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~1M",
+      "contextWindow": 1000000,
+      "enabled": true,
+      "supportsVision": true,
+      "supportsTools": true
+    },
+    {
+      "platform": "freemodel",
+      "modelId": "grok-4.7",
+      "displayName": "Grok 4 7",
+      "intelligenceRank": 5,
+      "speedRank": 5,
+      "sizeLabel": "Free",
+      "limits": {
+        "rpm": 30,
+        "rpd": null,
+        "tpm": 400000,
+        "tpd": null
+      },
+      "monthlyTokenBudget": "~1M",
+      "contextWindow": 500000,
+      "enabled": true,
+      "supportsVision": true,
+      "supportsTools": true
     }
   ],
   "quirks": [

@@ -18,6 +18,9 @@ const EXCLUDE_MODELS = /^antigravity/;
 // 自动路由选中、静默烧掉每月赠送的墨点，故链只收端砚自有模型，转售行走
 // platform: 前缀显式调用。放开 = 删掉 candidates 过滤里的 inkstone 条件。
 const INKSTONE_FIRST_PARTY = /^(sage-|agents-|atria-|intern-)/i;
+// freemodel 免费档 5 模型（含 1M ctx 行）共享每月仅 1M token 配额（12-10 接入实测）——
+// 进 auto:1m 会被自动路由选中、瞬间烧穿月配额，故整平台排除，走 freemodel: 前缀显式调用。
+const EXCLUDE_PLATFORMS_FREEMODEL = true;
 
 const chain = db.prepare("SELECT id FROM profiles WHERE LOWER(name)='1m'").get();
 if (!chain) throw new Error("链 '1m' 不存在（先在仪表盘 Fallback 页创建）");
@@ -30,7 +33,8 @@ const candidates = db.prepare(`
   (keyed.has(r.platform) || KEYLESS_OK.has(r.platform))
   && !EXCLUDE_PLATFORMS.has(r.platform)
   && !EXCLUDE_MODELS.test(r.model_id)
-  && !(r.platform === 'inkstone' && !INKSTONE_FIRST_PARTY.test(r.model_id)));
+  && !(r.platform === 'inkstone' && !INKSTONE_FIRST_PARTY.test(r.model_id))
+  && !(r.platform === 'freemodel' && EXCLUDE_PLATFORMS_FREEMODEL));
 
 const existing = new Set(
   db.prepare('SELECT model_db_id FROM profile_models WHERE profile_id=?').all(chain.id).map(r => r.model_db_id));
